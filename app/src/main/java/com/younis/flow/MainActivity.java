@@ -169,7 +169,7 @@ public class MainActivity extends Activity {
     private String queryBankSms(int monthsBack) {
         JSONArray results = new JSONArray();
         if (checkSelfPermission(Manifest.permission.READ_SMS) != PackageManager.PERMISSION_GRANTED) {
-            return "{"error":"NO_PERMISSION"}";
+            return "{\"error\":\"NO_PERMISSION\"}";
         }
         long cutoff = System.currentTimeMillis() - ((long) monthsBack * 31L * 24L * 60L * 60L * 1000L);
         ContentResolver cr = getContentResolver();
@@ -199,7 +199,7 @@ public class MainActivity extends Activity {
                 }
             }
         } catch (Exception e) {
-            return "{"error":" + JSONObject.quote(e.getMessage()) + "}";
+            return "{\"error\":" + JSONObject.quote(e.getMessage()) + "}";
         }
         return results.toString();
     }
@@ -254,7 +254,7 @@ public class MainActivity extends Activity {
                     Toast.makeText(MainActivity.this, "يرجى منح صلاحية قراءة الرسائل لسحب رسائل البنك", Toast.LENGTH_LONG).show();
                     requestCorePermissions();
                 });
-                return "{"error":"REQUESTING_PERMISSION"}";
+                return "{\"error\":\"REQUESTING_PERMISSION\"}";
             }
             return queryBankSms(monthsBack);
         }

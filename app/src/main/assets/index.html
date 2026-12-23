@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>يونس فلو — Younis Flow</title>
+<style>
+  :root {
+    --bg: #06080E;
+    --bg-mesh-1: rgba(16, 185, 129, 0.14);
+    --bg-mesh-2: rgba(6, 182, 212, 0.13);
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-2: rgba(255, 255, 255, 0.08);
+    --surface-solid: #0F1422;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --emerald: #10B981;
+    --emerald-glow: rgba(16, 185, 129, 0.35);
+    --indigo: #6366F1;
+    --cyan: #06B6D4;
+    --amber: #F59E0B;
+    --rose: #F43F5E;
+    --purple: #A855F7;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --dock-bg: rgba(15, 20, 34, 0.88);
+  }
+  [data-theme="light"] {
+    --bg: #F3F6FB;
+    --bg-mesh-1: rgba(16, 185, 129, 0.10);
+    --bg-mesh-2: rgba(6, 182, 212, 0.09);
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --surface-solid: #FFFFFF;
+    --border: rgba(15, 23, 42, 0.08);
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --dock-bg: rgba(255, 255, 255, 0.94);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 108px;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 8%, var(--bg-mesh-1) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, var(--bg-mesh-2) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+  .num { font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
+  .privacy-blur .secret { filter: blur(8px); user-select: none; transition: filter .2s; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 13px;
+    background: #070B14; border: 1px solid rgba(16,185,129,0.35);
+    display: grid; place-items: center;
+    box-shadow: 0 6px 18px var(--emerald-glow);
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16px; font-weight: 900; letter-spacing: -0.2px; display: flex; align-items: center; gap: 6px; }
+  .brand-en { font-size: 10px; font-weight: 700; color: var(--cyan); letter-spacing: 0.4px; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; box-shadow: 0 0 8px var(--emerald); }
+  .top-actions { display: flex; align-items: center; gap: 7px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); display: grid; place-items: center; cursor: pointer;
+    transition: transform .15s;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .pill-select {
+    height: 36px; padding: 0 10px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 12px; font-weight: 700; outline: none;
+  }
+
+  .container { max-width: 540px; margin: 0 auto; padding: 14px 15px; }
+
+  /* Update Banner */
+  .update-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 18px; margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(6,182,212,0.18));
+    border: 1px solid rgba(16,185,129,0.45);
+  }
+  .update-banner.show { display: flex; }
+
+  .hero-card {
+    position: relative; overflow: hidden;
+    border-radius: var(--radius-xl); padding: 20px;
+    background: linear-gradient(145deg, #0D1B2A 0%, #0A2524 55%, #111827 100%);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
+    color: #F8FAFC; margin-bottom: 14px;
+  }
+  .hero-card::after {
+    content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.28), transparent 70%);
+    top: -60px; left: -40px; pointer-events: none;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .hero-chip {
+    font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16); color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  .hero-main { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .hero-amount { font-size: 32px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.15; }
+  .hero-sub { font-size: 12px; color: #94A3B8; margin-top: 5px; }
+  .ring-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
+  .ring-wrap svg { transform: rotate(-90deg); width: 78px; height: 78px; }
+  .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #34D399; }
+  .safe-pill {
+    margin-top: 15px; padding: 11px 14px; border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255,255,255,0.09);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .safe-pill-title { font-size: 11px; color: #CBD5E1; }
+  .safe-pill-val { font-size: 16px; font-weight: 800; color: #34D399; }
+  .mini-btn {
+    padding: 6px 12px; border-radius: 999px; border: none;
+    background: #10B981; color: #052E16; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  .voice-capsule {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 14px; box-shadow: 0 8px 24px -12px rgba(0,0,0,0.35);
+  }
+  .mic-btn {
+    width: 42px; height: 42px; border-radius: 14px; border: none; flex-shrink: 0;
+    background: linear-gradient(135deg, #10B981, #06B6D4); color: #052E16;
+    display: grid; place-items: center; cursor: pointer; font-size: 18px;
+    box-shadow: 0 6px 16px var(--emerald-glow);
+  }
+  .mic-btn.listening { animation: pulse 1.2s infinite; background: linear-gradient(135deg, #F43F5E, #FB7185); color: #fff; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  .capsule-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 13px; min-width: 0; }
+  .capsule-input::placeholder { color: var(--text-muted); }
+  .go-btn { padding: 9px 13px; border-radius: 12px; border: none; background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .bento-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 14px; cursor: pointer; transition: transform .15s;
+  }
+  .bento-card:active { transform: scale(0.97); }
+  .bento-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .bento-ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; }
+  .bento-title { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .bento-val { font-size: 18px; font-weight: 900; margin-top: 2px; }
+  .bento-hint { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 16px; margin-bottom: 14px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .badge { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: var(--emerald); }
+  .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+
+  .rate-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 15px; background: var(--surface-2);
+    border: 1px solid var(--border); margin-bottom: 8px;
+  }
+  .rate-row.top-1 { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+  .rank-pill { width: 26px; height: 26px; border-radius: 9px; font-size: 11px; font-weight: 900; display: grid; place-items: center; background: var(--surface); color: var(--text-muted); flex-shrink: 0; }
+  .top-1 .rank-pill { background: var(--emerald); color: #052E16; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+  .input, select.input, textarea.input {
+    width: 100%; padding: 11px 13px; border-radius: 13px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 13px; outline: none; font-family: inherit;
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .btn {
+    width: 100%; padding: 12px 16px; border-radius: 14px; border: none;
+    font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-primary { background: linear-gradient(135deg, #10B981, #059669); color: #052E16; }
+  .btn-indigo { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #FFFFFF; }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-sm { padding: 7px 11px; font-size: 11px; width: auto; border-radius: 10px; }
+
+  .tx-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px; border-radius: 16px; background: var(--surface-2);
+    border: 1px solid var(--border); margin-bottom: 8px;
+  }
+  .tx-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .tx-amt { font-size: 15px; font-weight: 900; text-align: left; }
+
+  .months-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .month-card { padding: 13px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; }
+  .month-card.active { border-color: var(--emerald); background: rgba(16,185,129,0.1); }
+
+  .dock-wrap { position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 50; max-width: 512px; margin: 0 auto; }
+  .dock {
+    background: var(--dock-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border); border-radius: 26px; padding: 7px 10px;
+    display: grid; grid-template-columns: 1fr 1fr 56px 1fr 1fr; align-items: center;
+    box-shadow: 0 18px 40px -10px rgba(0,0,0,0.65);
+  }
+  .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer; padding: 6px 2px; }
+  .nav-btn.active { color: var(--emerald); }
+  .fab {
+    width: 50px; height: 50px; border-radius: 18px; border: none; margin: 0 auto;
+    background: linear-gradient(135deg, #10B981, #06B6D4); color: #052E16;
+    font-size: 26px; font-weight: 900; display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 10px 24px var(--emerald-glow);
+  }
+
+  .modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+  .modal-bg.open { display: flex; }
+  .modal-sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 26px; padding: 18px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 95; background: #10B981; color: #052E16; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo" aria-label="Younis Flow Logo">
+      <svg width="26" height="26" viewBox="0 0 108 108" fill="none">
+        <path d="M31 30 L54 56 L54 80" stroke="#10B981" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M77 30 C69 43 63 49 54 56" stroke="#06B6D4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29 73 C37 68 43 68 48 71" stroke="#34D399" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="77" cy="30" r="5.5" fill="#34D399"/>
+      </svg>
+    </div>
+    <div>
+      <h1>يونس فلو <span class="brand-en">YOUNIS FLOW</span></h1>
+      <div class="brand-sub"><span class="status-dot"></span><span id="envBadge">الإصدار 1.0 • شخصي وعائلي</span></div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <select id="displayCurrency" class="pill-select" onchange="setDisplayCurrency(this.value)">
+      <option value="SAR">SAR</option>
+      <option value="EGP">EGP</option>
+      <option value="USD">USD</option>
+      <option value="AED">AED</option>
+    </select>
+    <button class="icon-btn" onclick="togglePrivacy()" title="إخفاء الأرقام">👁</button>
+    <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">◐</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- AUTO UPDATE BANNER -->
+  <div id="updateBanner" class="update-banner">
+    <div>
+      <div style="font-size:13px;font-weight:900;color:var(--emerald)">🚀 تحديث جديد متاح (<span id="newVerName">v1.1</span>)</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:2px" id="newVerNotes">تحسينات ومميزات جديدة بدون مسح بياناتك</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="downloadUpdate()">تحديث الآن</button>
+  </div>
+
+  <!-- TAB 1: HOME -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="hero-card">
+      <div class="hero-top">
+        <span class="hero-chip">🍽 صافي مصروف المعيشة (الشهر)</span>
+        <select id="activeMonth" class="pill-select" style="height:28px;font-size:11px;background:rgba(255,255,255,0.08);color:#fff" onchange="renderAll()"></select>
+      </div>
+      <div class="hero-main">
+        <div>
+          <div class="hero-amount num secret" id="livingTotal">SAR 0.00</div>
+          <div class="hero-sub" id="budgetSub">لم يتم تحديد ميزانية المعيشة بعد</div>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="7"/>
+            <circle id="ringBar" cx="40" cy="40" r="33" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
+          </svg>
+          <div class="ring-label num" id="ringPct">0%</div>
+        </div>
+      </div>
+      <div class="safe-pill">
+        <div>
+          <div class="safe-pill-title" id="safeLabel">حدد ميزانيتك لحساب المصروف اليومي</div>
+          <div class="safe-pill-val num secret" id="safeDaily">SAR 0.00</div>
+        </div>
+        <button class="mini-btn" onclick="openBudgetModal()">ضبط الميزانية</button>
+      </div>
+    </div>
+
+    <div class="voice-capsule">
+      <button id="homeMicBtn" class="mic-btn" onclick="startVoiceEntry()" title="تسجيل صوتي">🎙</button>
+      <input id="quickText" class="capsule-input" placeholder='قل أو اكتب: "صرفت 45 البيك" أو "باقة stc 115"' onkeydown="if(event.key==='Enter')parseQuickText()">
+      <button class="go-btn" onclick="parseQuickText()">مراجعة</button>
+    </div>
+
+    <div class="bento">
+      <div class="bento-card" onclick="jumpToBucket('bills')">
+        <div class="bento-head"><span class="bento-ico" style="background:rgba(6,182,212,0.16);color:#06B6D4">📶</span><span class="badge" style="background:rgba(6,182,212,0.12);color:#06B6D4">مفصول</span></div>
+        <div class="bento-title">الباقات والفواتير</div>
+        <div class="bento-val num secret" id="sumBills">SAR 0.00</div>
+        <div class="bento-hint">موبايل، نت، كهرباء</div>
+      </div>
+      <div class="bento-card" onclick="jumpToBucket('installments')">
+        <div class="bento-head"><span class="bento-ico" style="background:rgba(245,158,11,0.16);color:#F59E0B">📅</span><span class="badge badge-warn">مفصول</span></div>
+        <div class="bento-title">الأقساط والالتزامات</div>
+        <div class="bento-val num secret" id="sumInst">SAR 0.00</div>
+        <div class="bento-hint">تمارا، تابي، valU، إيجار</div>
+      </div>
+      <div class="bento-card" onclick="jumpToBucket('exceptional')">
+        <div class="bento-head"><span class="bento-ico" style="background:rgba(168,85,247,0.16);color:#A855F7">✈️</span><span class="badge" style="background:rgba(168,85,247,0.14);color:#A855F7">مفصول</span></div>
+        <div class="bento-title">مصاريف استثنائية</div>
+        <div class="bento-val num secret" id="sumExc">SAR 0.00</div>
+        <div class="bento-hint">طيران، سفر، أجهزة</div>
+      </div>
+      <div class="bento-card" onclick="jumpToBucket('transfers')">
+        <div class="bento-head"><span class="bento-ico" style="background:rgba(16,185,129,0.16);color:#10B981">💸</span><span class="badge">مفصول</span></div>
+        <div class="bento-title">تحويلات وادخار</div>
+        <div class="bento-val num secret" id="sumTrans">SAR 0.00</div>
+        <div class="bento-hint">تحويل أسري، إنستا باي</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">💱 أعلى 4 أسعار صرف <span class="badge">تحديث كل 3 ساعات</span></div>
+        <button class="btn btn-ghost btn-sm" onclick="fetchLiveRates(true)">تحديث ↻</button>
+      </div>
+      <div class="row-2" style="margin-bottom:10px">
+        <select id="fxFrom" class="input" onchange="renderFx()">
+          <option value="SAR">التحويل من السعودية (SAR)</option>
+          <option value="AED">التحويل من الإمارات (AED)</option>
+          <option value="KWD">التحويل من الكويت (KWD)</option>
+          <option value="USD">التحويل من أمريكا (USD)</option>
+        </select>
+        <input id="fxAmount" type="number" class="input num" value="1000" oninput="renderFx()" placeholder="المبلغ">
+      </div>
+      <div id="fxList"></div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:6px">بنوك ومحافظ بلد التحويل فقط — اضغط تعديل لتثبيت سعر لحظي.</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SMS -->
+  <section id="tab-sms" class="tab-panel">
+    <div class="card" style="border-color:rgba(16,185,129,0.35)">
+      <div class="card-head">
+        <div class="card-title">📲 سحب رسائل البنك من الموبايل</div>
+        <span class="badge" id="nativeStatusTag">جاهز للـ APK</span>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">
+        يسحب رسائل البنوك والمحافظ فقط (مدى، الراجحي، الأهلي، إنستا باي، فودافون كاش...) ويوزعها تلقائياً على الشهور والأقسام الخمسة للمراجعة قبل الحفظ.
+      </p>
+      <div class="row-2">
+        <button class="btn btn-primary" onclick="pullNativeSms(12)">سحب آخر 12 شهر</button>
+        <button class="btn btn-ghost" onclick="pullNativeSms(3)">سحب آخر 3 شهور</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📩 لصق وتحليل رسائل SMS يدوياً</div>
+        <button class="btn btn-ghost btn-sm" onclick="loadSampleSms()">تجربة برسائلك</button>
+      </div>
+      <textarea id="smsInput" class="input" rows="5" placeholder="الصق رسالة بنك واحدة أو عشرات الرسائل من شهور مختلفة هنا..."></textarea>
+      <button class="btn btn-indigo" style="margin-top:10px" onclick="parseSmsBox()">تحليل الرسائل ومراجعتها</button>
+    </div>
+
+    <div id="smsReviewArea" style="display:none" class="card">
+      <div class="card-head">
+        <div class="card-title">✅ مراجعة قبل الحفظ (<span id="smsCount">0</span>)</div>
+        <button class="btn btn-primary btn-sm" onclick="confirmParsedSms()">حفظ المحدد</button>
+      </div>
+      <div id="smsParsedList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TRANSACTIONS -->
+  <section id="tab-tx" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🧾 سجل العمليات</div>
+        <button class="btn btn-ghost btn-sm" onclick="exportCsv()">تصدير Excel</button>
+      </div>
+      <div class="row-2" style="margin-bottom:10px">
+        <select id="filterBucket" class="input" onchange="renderTx()">
+          <option value="all">كل الأقسام</option>
+          <option value="living">1. مصروف المعيشة</option>
+          <option value="bills">2. الباقات والفواتير</option>
+          <option value="installments">3. الأقساط</option>
+          <option value="exceptional">4. الاستثنائي</option>
+          <option value="transfers">5. التحويلات والادخار</option>
+        </select>
+        <input id="filterSearch" class="input" placeholder="بحث بالتاجر..." oninput="renderTx()">
+      </div>
+      <div id="txList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ARCHIVE & SETTINGS -->
+  <section id="tab-archive" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📊 أرشيف آخر 12 شهر</div>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('csvFile').click()">استيراد CSV</button>
+        <input id="csvFile" type="file" accept=".csv,.txt" style="display:none" onchange="importCsvFile(event)">
+      </div>
+      <div class="months-grid" id="monthsGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔄 التحديثات التلقائية والإعدادات</div>
+        <span class="badge" id="verBadge">v1.0</span>
+      </div>
+      <div class="field">
+        <label>رابط ملف version.json على GitHub (لاكتشاف التحديثات تلقائياً)</label>
+        <input id="updateUrlInput" class="input num" style="font-size:11px" placeholder="https://raw.githubusercontent.com/USER/younis-flow/main/version.json" onchange="saveUpdateUrl(this.value)">
+      </div>
+      <div class="row-2" style="margin-bottom:10px">
+        <button class="btn btn-primary" onclick="checkForUpdates(true)">التحقق من التحديثات</button>
+        <button class="btn btn-ghost" style="color:var(--rose)" onclick="resetAllData()">تصفير البيانات</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);line-height:1.5">
+        بفضل تثبيت مفتاح التوقيع (Keystore) في التطبيق، أي إصدار جديد تقوم ببنائه سيتثبت فوق النسخة الحالية مباشرة بدون مسح أي بيانات.
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dock-wrap">
+  <nav class="dock">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span>🏠</span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-tab="sms" onclick="switchTab('sms')"><span>💬</span><span>SMS</span></button>
+    <button class="fab" onclick="openAddModal()">+</button>
+    <button class="nav-btn" data-tab="tx" onclick="switchTab('tx')"><span>🧾</span><span>العمليات</span></button>
+    <button class="nav-btn" data-tab="archive" onclick="switchTab('archive')"><span>📊</span><span>الأرشيف</span></button>
+  </nav>
+</div>
+
+<!-- ADD / REVIEW MODAL -->
+<div id="addModal" class="modal-bg" onclick="if(event.target===this)closeModal('addModal')">
+  <div class="modal-sheet">
+    <div class="card-head">
+      <div class="card-title">➕ إضافة ومراجعة عملية</div>
+      <button class="icon-btn" onclick="closeModal('addModal')">✕</button>
+    </div>
+    <div class="field">
+      <label>القسم</label>
+      <select id="mBucket" class="input">
+        <option value="living">1. مصروف المعيشة (أكل، شرب، يومي)</option>
+        <option value="bills">2. الباقات والفواتير (مفصول)</option>
+        <option value="installments">3. الأقساط والالتزامات (مفصول)</option>
+        <option value="exceptional">4. مصاريف استثنائية (مفصول)</option>
+        <option value="transfers">5. تحويلات أسرية وادخار (مفصول)</option>
+      </select>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>المبلغ</label><input id="mAmount" type="number" step="0.01" class="input num" placeholder="0.00"></div>
+      <div class="field"><label>العملة</label>
+        <select id="mCurrency" class="input">
+          <option value="SAR">SAR</option><option value="EGP">EGP</option><option value="USD">USD</option><option value="AED">AED</option>
+        </select>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>التاجر / الوصف</label><input id="mMerchant" class="input" placeholder="مثال: البيك / العثيم"></div>
+      <div class="field"><label>التاريخ</label><input id="mDate" type="date" class="input"></div>
+    </div>
+    <div id="confirmBox" style="display:none;padding:12px;border-radius:14px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);margin-bottom:10px;font-size:12px;line-height:1.7"></div>
+    <button id="mActionBtn" class="btn btn-indigo" onclick="stepConfirmTx()">مراجعة قبل الحفظ</button>
+  </div>
+</div>
+
+<!-- BUDGET MODAL -->
+<div id="budgetModal" class="modal-bg" onclick="if(event.target===this)closeModal('budgetModal')">
+  <div class="modal-sheet">
+    <div class="card-head">
+      <div class="card-title">🎯 ميزانية المعيشة ودورة الراتب</div>
+      <button class="icon-btn" onclick="closeModal('budgetModal')">✕</button>
+    </div>
+    <div class="field"><label>ميزانية المعيشة الشهرية (أكل وشرب فقط)</label><input id="bAmount" type="number" class="input num" placeholder="مثال: 2500"></div>
+    <div class="field"><label>يوم نزول الراتب (بداية الدورة)</label><input id="bDay" type="number" min="1" max="28" class="input num" value="27"></div>
+    <button class="btn btn-primary" onclick="saveBudget()">حفظ الميزانية</button>
+  </div>
+</div>
+
+<script>
+const APP_VERSION_CODE = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? window.AndroidBridge.getAppVersionCode() : 1;
+const APP_VERSION_NAME = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? window.AndroidBridge.getAppVersionName() : '1.0';
+const STORAGE_KEY = 'younis_flow_state_v1';
+let memStore = {};
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return memStore[k]||null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ memStore[k]=v; } }
+
+const DEFAULT_STATE = {
+  theme: 'dark',
+  privacy: false,
+  displayCurrency: 'SAR',
+  livingBudget: 0,
+  salaryDay: 27,
+  tx: [],
+  fxBaseToEgp: { SAR: 13.05, AED: 13.32, KWD: 159.5, USD: 48.95 },
+  fxLastFetch: 0,
+  fxOverrides: {},
+  updateCheckUrl: ''
+};
+
+const PROVIDERS = {
+  SAR: [
+    { id:'enjaz', name:'محفظة إنجاز (بنك البلاد)', spread: 0.03, fee: 0 },
+    { id:'barq', name:'محفظة برق (Barq)', spread: 0.01, fee: 0 },
+    { id:'alrajhi', name:'مصرف الراجحي (تحويل)', spread: -0.02, fee: 0 },
+    { id:'urpay', name:'يورباي (urpay)', spread: -0.03, fee: 0 },
+    { id:'stcpay', name:'STC Pay', spread: -0.05, fee: 10 },
+    { id:'tiqmo', name:'تيكمو (tiqmo)', spread: 0.00, fee: 0 }
+  ],
+  AED: [
+    { id:'botim', name:'بوتيم / PayBy', spread: 0.02, fee: 0 },
+    { id:'ansari', name:'الأنصاري للصرافة', spread: 0.00, fee: 15 },
+    { id:'enbd', name:'بنك الإمارات دبي الوطني', spread: -0.03, fee: 0 },
+    { id:'lulu', name:'اللولو للصرافة', spread: -0.01, fee: 12 }
+  ],
+  KWD: [
+    { id:'muzaini', name:'المزيني للصرافة', spread: 0.15, fee: 1 },
+    { id:'bec', name:'البحرين للصرافة BEC', spread: 0.05, fee: 1 },
+    { id:'kfh', name:'بيت التمويل الكويتي', spread: -0.10, fee: 2 },
+    { id:'nbk', name:'البنك الوطني الكويتي', spread: -0.15, fee: 2 }
+  ],
+  USD: [
+    { id:'wise', name:'Wise', spread: 0.05, fee: 4 },
+    { id:'remitly', name:'Remitly', spread: 0.02, fee: 0 },
+    { id:'taptap', name:'TapTap Send', spread: 0.04, fee: 0 },
+    { id:'wu', name:'Western Union', spread: -0.20, fee: 5 }
+  ]
+};
+
+let state = loadState();
+let pendingParsedSms = [];
+let confirmReady = false;
+let latestApkUrl = '';
+
+function loadState(){
+  try {
+    const raw = safeGet(STORAGE_KEY);
+    return raw ? Object.assign({}, DEFAULT_STATE, JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+  } catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+}
+function saveState(){ safeSet(STORAGE_KEY, JSON.stringify(state)); }
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(window._t); window._t = setTimeout(()=> el.style.display='none', 2600);
+}
+
+/* Auto Update Checker */
+function saveUpdateUrl(url){
+  state.updateCheckUrl = (url||'').trim();
+  saveState();
+  toast('تم حفظ رابط التحديثات');
+}
+
+async function checkForUpdates(manual){
+  const url = state.updateCheckUrl;
+  if(!url){
+    if(manual) toast('أضف رابط version.json من GitHub أولاً');
+    return;
+  }
+  try {
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const data = await res.json();
+    if(data && Number(data.versionCode) > APP_VERSION_CODE){
+      latestApkUrl = data.apkUrl || '';
+      document.getElementById('newVerName').textContent = 'v' + (data.versionName || data.versionCode);
+      document.getElementById('newVerNotes').textContent = data.notes || 'إصدار جديد متاح للتحميل';
+      document.getElementById('updateBanner').classList.add('show');
+      if(manual) toast('يوجد تحديث جديد متاح 🚀');
+    } else if(manual){
+      toast('أنت على أحدث إصدار بالفعل (v' + APP_VERSION_NAME + ') ✅');
+    }
+  } catch(e){
+    if(manual) toast('تعذر الاتصال برابط التحديثات');
+  }
+}
+
+function downloadUpdate(){
+  if(!latestApkUrl){ toast('رابط تحميل الـ APK غير محدد في version.json'); return; }
+  if(window.AndroidBridge && window.AndroidBridge.openExternalUrl){
+    window.AndroidBridge.openExternalUrl(latestApkUrl);
+  } else {
+    window.open(latestApkUrl, '_blank');
+  }
+}
+
+function getLast12Months(){
+  const arr = [], d = new Date();
+  for(let i=0; i<12; i++){
+    const dt = new Date(d.getFullYear(), d.getMonth()-i, 1);
+    arr.push(dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0'));
+  }
+  return arr;
+}
+
+function convertAmt(amount, fromCur, toCur){
+  if(fromCur === toCur) return amount;
+  const rFrom = state.fxBaseToEgp[fromCur] || (fromCur==='EGP'?1:13);
+  const rTo = state.fxBaseToEgp[toCur] || (toCur==='EGP'?1:13);
+  return (amount * rFrom) / rTo;
+}
+
+function fmt(val, cur){
+  const c = cur || state.displayCurrency;
+  return c + ' ' + Number(val||0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function classifyBucket(text){
+  const t = (text||'').toLowerCase();
+  if(/stc|موبايلي|mobily|زين|zain|ياقوت|yaqoot|سلام|salam|we |فودافون|vodafone|اورنج|اتصالات|كهرباء|فاتورة|باقة|انترنت|نت/.test(t)) return 'bills';
+  if(/تمارا|tamara|تابي|tabby|قسط|اقساط|valu|فاليو|سهولة|امان|إيجار|ايجار/.test(t)) return 'installments';
+  if(/wingie|طيران|تذكرة|تذكره|فندق|حجز|سفر|flynas|saudia|booking|أجهزة|صيانة/.test(t)) return 'exceptional';
+  if(/حوالة|حواله|تحويل|instapay|انستا باي|إنجاز|enjaz|برق|barq|ادخار|توفير/.test(t)) return 'transfers';
+  return 'living';
+}
+
+function parseSingleSms(raw, fallbackTs){
+  const txt = (raw||'').trim();
+  if(!txt) return null;
+  const amtMatch = txt.match(/(?:بـ|مبلغ|amount|sar|egp|usd|aed|kwd)?\s*([0-9]+(?:[.,][0-9]{1,2})?)\s*(SAR|EGP|USD|AED|KWD|ر\.س|ج\.م|ريال|جنيه)/i)
+    || txt.match(/(SAR|EGP|USD|AED|KWD)\s*([0-9]+(?:[.,][0-9]{1,2})?)/i);
+  if(!amtMatch) return null;
+  let amount = 0, cur = 'SAR';
+  if(/^(SAR|EGP|USD|AED|KWD)$/i.test(amtMatch[1])){
+    cur = amtMatch[1].toUpperCase(); amount = parseFloat(amtMatch[2].replace(',',''));
+  } else {
+    amount = parseFloat(amtMatch[1].replace(',',''));
+    const cRaw = amtMatch[2].toUpperCase();
+    cur = /ج\.م|جنيه/.test(cRaw) ? 'EGP' : (/ر\.س|ريال/.test(cRaw) ? 'SAR' : cRaw);
+  }
+  if(!amount || isNaN(amount)) return null;
+
+  let dateStr = new Date(fallbackTs || Date.now()).toISOString().slice(0,10);
+  const dMatch = txt.match(/(\d{2})\/(\d{2})\/(\d{2,4})/);
+  if(dMatch){
+    const yr = dMatch[3].length === 2 ? '20'+dMatch[3] : dMatch[3];
+    dateStr = `${yr}-${dMatch[2]}-${dMatch[1]}`;
+  }
+
+  let merchant = 'عملية بنكية';
+  const lines = txt.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  const fromLines = lines.filter(l => /^من\s*/.test(l) && !/^من\s*\d+\*/.test(l));
+  if(fromLines.length){
+    merchant = fromLines[fromLines.length-1].replace(/^من\s*/, '').trim();
+  } else {
+    const atMatch = txt.match(/(?:at|لدى|في)\s+([^\n]+)/i);
+    if(atMatch) merchant = atMatch[1].trim();
+  }
+
+  return {
+    id: 'sms_' + dateStr + '_' + amount + '_' + merchant.slice(0,10),
+    amount, currency: cur, merchant, date: dateStr,
+    bucket: classifyBucket(txt), checked: true, raw: txt
+  };
+}
+
+function parseSmsBox(){
+  const raw = document.getElementById('smsInput').value.trim();
+  if(!raw){ toast('الصق رسالة بنك أولاً'); return; }
+  const blocks = raw.split(/(?=شراء|حوالة|تحويل|سحب|إيداع|سداد|Purchase|Debit)/i).map(s=>s.trim()).filter(Boolean);
+  showSmsReview(blocks.map(b => parseSingleSms(b)).filter(Boolean));
+}
+
+function showSmsReview(list){
+  const existingIds = new Set(state.tx.map(t=>t.id));
+  pendingParsedSms = list.filter(x => !existingIds.has(x.id));
+  if(!pendingParsedSms.length){ toast('لم يتم العثور على رسائل جديدة غير مكررة'); return; }
+  const area = document.getElementById('smsReviewArea');
+  const box = document.getElementById('smsParsedList');
+  document.getElementById('smsCount').textContent = pendingParsedSms.length;
+  box.innerHTML = pendingParsedSms.map((p,i)=>`
+    <div class="tx-item" style="flex-direction:column;align-items:stretch;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <label style="display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px">
+          <input type="checkbox" ${p.checked?'checked':''} onchange="pendingParsedSms[${i}].checked=this.checked">
+          <span>${p.merchant}</span>
+        </label>
+        <span class="num" style="color:var(--emerald);font-weight:900">${fmt(p.amount, p.currency)}</span>
+      </div>
+      <div class="row-2">
+        <select class="input" style="padding:7px;font-size:11px" onchange="pendingParsedSms[${i}].bucket=this.value">
+          <option value="living" ${p.bucket==='living'?'selected':''}>1. معيشة</option>
+          <option value="bills" ${p.bucket==='bills'?'selected':''}>2. باقات وفواتير</option>
+          <option value="installments" ${p.bucket==='installments'?'selected':''}>3. أقساط</option>
+          <option value="exceptional" ${p.bucket==='exceptional'?'selected':''}>4. استثنائي</option>
+          <option value="transfers" ${p.bucket==='transfers'?'selected':''}>5. تحويلات</option>
+        </select>
+        <input type="date" class="input" style="padding:7px;font-size:11px" value="${p.date}" onchange="pendingParsedSms[${i}].date=this.value">
+      </div>
+    </div>
+  `).join('');
+  area.style.display = 'block';
+  switchTab('sms');
+}
+
+function confirmParsedSms(){
+  const selected = pendingParsedSms.filter(p=>p.checked);
+  if(!selected.length){ toast('اختر عملية واحدة على الأقل'); return; }
+  state.tx = [...selected, ...state.tx];
+  saveState();
+  pendingParsedSms = [];
+  document.getElementById('smsReviewArea').style.display = 'none';
+  document.getElementById('smsInput').value = '';
+  toast(`تم حفظ ${selected.length} عملية بنجاح ✅`);
+  renderAll();
+}
+
+function pullNativeSms(months){
+  if(window.AndroidBridge && window.AndroidBridge.readBankSms){
+    handleNativeBatch(window.AndroidBridge.readBankSms(months));
+  } else {
+    toast('هذه الميزة تعمل داخل تطبيق الأندرويد (APK) المثبت على هاتفك');
+  }
+}
+
+function handleNativeBatch(jsonStr){
+  try {
+    const data = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+    if(data.error){
+      if(data.error !== 'REQUESTING_PERMISSION') toast('تأكد من تفعيل صلاحية الرسائل في الإعدادات');
+      return;
+    }
+    showSmsReview(data.map(m => parseSingleSms(m.body, m.date)).filter(Boolean));
+  } catch(e){ toast('تعذر قراءة الرسائل'); }
+}
+
+window.onNativeSmsBatch = handleNativeBatch;
+window.onNativeSmsReceived = function(jsonStr){
+  try {
+    const obj = JSON.parse(jsonStr);
+    const p = parseSingleSms(obj.body, obj.date);
+    if(p){ showSmsReview([p]); toast('وصلت رسالة بنك جديدة للمراجعة 📩'); }
+  } catch(e){}
+};
+
+function loadSampleSms(){
+  document.getElementById('smsInput').value =
+`شراء-POS
+بـ22.70 SAR
+منKHAN AL K
+مدى-باي*4432
+18/12/26 14:09
+شراء محلي عبر الانترنت
+بـ611.72 SAR
+من9006*
+منWingie Ar
+مدى*4432
+18/12/26 11:32`;
+  toast('تم تحميل رسائلك — اضغط تحليل ومراجعة');
+}
+
+function parseQuickText(){
+  const txt = document.getElementById('quickText').value.trim();
+  if(!txt){ toast('اكتب أو أملِ المصروف أولاً'); return; }
+  const numM = txt.match(/([0-9]+(?:\.[0-9]+)?)/);
+  const amt = numM ? parseFloat(numM[1]) : '';
+  const merchant = txt.replace(/صرفت|دفعت|شراء|ريال|جنيه|sar|egp|[0-9.]+/gi,'').trim() || 'مصروف سريع';
+  openAddModal({ amount: amt, merchant, bucket: classifyBucket(txt), currency: state.displayCurrency });
+  document.getElementById('quickText').value = '';
+}
+
+function startVoiceEntry(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast('استخدم مايكروفون الكيبورد داخل خانة الكتابة'); document.getElementById('quickText').focus(); return; }
+  const btn = document.getElementById('homeMicBtn');
+  try {
+    const rec = new SR();
+    rec.lang = 'ar-SA'; rec.interimResults = false;
+    btn.classList.add('listening');
+    const timer = setTimeout(()=>{ try{rec.stop();}catch(e){} btn.classList.remove('listening'); }, 8000);
+    rec.onresult = (e)=>{
+      clearTimeout(timer); btn.classList.remove('listening');
+      document.getElementById('quickText').value = e.results[0][0].transcript;
+      parseQuickText();
+    };
+    rec.onerror = ()=>{ clearTimeout(timer); btn.classList.remove('listening'); toast('تعذر التقاط الصوت — يمكنك استخدام مايك الكيبورد'); };
+    rec.onend = ()=>{ clearTimeout(timer); btn.classList.remove('listening'); };
+    rec.start();
+  } catch(e){ btn.classList.remove('listening'); toast('استخدم مايك الكيبورد'); }
+}
+
+function openAddModal(preset){
+  confirmReady = false;
+  document.getElementById('confirmBox').style.display = 'none';
+  document.getElementById('mActionBtn').textContent = 'مراجعة قبل الحفظ';
+  document.getElementById('mActionBtn').className = 'btn btn-indigo';
+  document.getElementById('mAmount').value = preset?.amount || '';
+  document.getElementById('mMerchant').value = preset?.merchant || '';
+  document.getElementById('mBucket').value = preset?.bucket || 'living';
+  document.getElementById('mCurrency').value = preset?.currency || state.displayCurrency;
+  document.getElementById('mDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('addModal').classList.add('open');
+}
+
+function stepConfirmTx(){
+  const amt = parseFloat(document.getElementById('mAmount').value);
+  const merchant = document.getElementById('mMerchant').value.trim() || 'عملية';
+  const bucket = document.getElementById('mBucket').value;
+  const cur = document.getElementById('mCurrency').value;
+  const date = document.getElementById('mDate').value || new Date().toISOString().slice(0,10);
+  if(!amt || amt <= 0){ toast('أدخل مبلغاً صحيحاً'); return; }
+
+  const names = {living:'1. مصروف المعيشة', bills:'2. الباقات والفواتير', installments:'3. الأقساط', exceptional:'4. استثنائي', transfers:'5. تحويلات وادخار'};
+  if(!confirmReady){
+    confirmReady = true;
+    const box = document.getElementById('confirmBox');
+    box.innerHTML = `<strong>تأكيد البيانات قبل التسجيل:</strong><br>المبلغ: <b>${fmt(amt, cur)}</b> • التاجر: <b>${merchant}</b><br>القسم: <b>${names[bucket]}</b> • التاريخ: <b>${date}</b>`;
+    box.style.display = 'block';
+    document.getElementById('mActionBtn').textContent = 'تأكيد وحفظ نهائي ✅';
+    document.getElementById('mActionBtn').className = 'btn btn-primary';
+    return;
+  }
+  state.tx.unshift({ id:'man_'+Date.now(), amount:amt, currency:cur, merchant, bucket, date });
+  saveState(); closeModal('addModal'); toast('تم الحفظ بنجاح ✅'); renderAll();
+}
+
+function openBudgetModal(){
+  document.getElementById('bAmount').value = state.livingBudget || '';
+  document.getElementById('bDay').value = state.salaryDay || 27;
+  document.getElementById('budgetModal').classList.add('open');
+}
+function saveBudget(){
+  state.livingBudget = parseFloat(document.getElementById('bAmount').value) || 0;
+  state.salaryDay = parseInt(document.getElementById('bDay').value) || 27;
+  saveState(); closeModal('budgetModal'); renderAll(); toast('تم تحديث الميزانية');
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+async function fetchLiveRates(force){
+  const THREE_HOURS = 3 * 60 * 60 * 1000;
+  if(!force && (Date.now() - state.fxLastFetch) < THREE_HOURS){ renderFx(); return; }
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/EGP');
+    const data = await res.json();
+    if(data && data.rates){
+      ['SAR','AED','KWD','USD'].forEach(c => {
+        if(data.rates[c]) state.fxBaseToEgp[c] = +(1 / data.rates[c]).toFixed(4);
+      });
+      state.fxLastFetch = Date.now();
+      saveState();
+      if(force) toast('تم تحديث الأسعار الحية ✅');
+    }
+  } catch(e){ if(force) toast('أوفلاين — يتم عرض آخر أسعار محفوظة'); }
+  renderFx();
+}
+
+function renderFx(){
+  const from = document.getElementById('fxFrom').value;
+  const amt = parseFloat(document.getElementById('fxAmount').value) || 1000;
+  const base = state.fxBaseToEgp[from] || 13.05;
+  const list = (PROVIDERS[from] || []).map(p => {
+    const ov = state.fxOverrides[p.id];
+    const rate = ov ? ov.rate : +(base + p.spread).toFixed(3);
+    const fee = ov ? ov.fee : p.fee;
+    const netEgp = Math.max(0, (amt - fee) * rate);
+    return { ...p, rate, fee, netEgp, manual: !!ov };
+  }).sort((a,b) => b.netEgp - a.netEgp).slice(0, 4);
+
+  document.getElementById('fxList').innerHTML = list.map((p, idx)=>`
+    <div class="rate-row ${idx===0?'top-1':''}">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0">
+        <div class="rank-pill">${idx+1}</div>
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+          <div style="font-size:10px;color:var(--text-muted)">سعر: <b class="num">${p.rate.toFixed(2)}</b> • رسوم: <b class="num">${p.fee} ${from}</b> ${p.manual?'• مؤكد يدوياً':''}</div>
+        </div>
+      </div>
+      <div style="text-align:left;flex-shrink:0">
+        <div class="num secret" style="font-size:13px;font-weight:900;color:var(--emerald)">${Math.round(p.netEgp).toLocaleString()} EGP</div>
+        <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:3px">
+          <button class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:10px" onclick="editFx('${p.id}',${p.rate},${p.fee})">تعديل</button>
+          <button class="btn btn-primary btn-sm" style="padding:3px 7px;font-size:10px" onclick="openAddModal({amount:${amt},currency:'${from}',merchant:'تحويل عبر ${p.name}',bucket:'transfers'})">سجّل</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function editFx(id, curRate, curFee){
+  const r = prompt('أدخل سعر الصرف الفعلي الآن:', curRate);
+  if(r === null) return;
+  const f = prompt('رسوم التحويل (0 لو مجاني):', curFee);
+  state.fxOverrides[id] = { rate: parseFloat(r)||curRate, fee: parseFloat(f)||0 };
+  saveState(); renderFx(); toast('تم تثبيت السعر بنجاح');
+}
+
+function renderAll(){
+  const ym = document.getElementById('activeMonth').value;
+  const monthTx = state.tx.filter(t => (t.date||'').startsWith(ym));
+  const sums = { living:0, bills:0, installments:0, exceptional:0, transfers:0 };
+  monthTx.forEach(t => { sums[t.bucket] = (sums[t.bucket]||0) + convertAmt(t.amount, t.currency, state.displayCurrency); });
+
+  document.getElementById('livingTotal').textContent = fmt(sums.living);
+  document.getElementById('sumBills').textContent = fmt(sums.bills);
+  document.getElementById('sumInst').textContent = fmt(sums.installments);
+  document.getElementById('sumExc').textContent = fmt(sums.exceptional);
+  document.getElementById('sumTrans').textContent = fmt(sums.transfers);
+
+  const b = state.livingBudget;
+  if(b > 0){
+    const pct = Math.min(100, Math.round((sums.living / b) * 100));
+    document.getElementById('ringPct').textContent = pct + '%';
+    document.getElementById('ringBar').style.strokeDashoffset = 207.3 * (1 - pct/100);
+    document.getElementById('ringBar').style.stroke = pct > 90 ? '#F43F5E' : (pct > 75 ? '#F59E0B' : '#10B981');
+    const rem = Math.max(0, b - sums.living);
+    const today = new Date().getDate();
+    const daysLeft = today <= state.salaryDay ? Math.max(1, state.salaryDay - today + 1) : (30 - today + state.salaryDay);
+    document.getElementById('budgetSub').textContent = `من ميزانية ${fmt(b)} • المتبقي ${fmt(rem)}`;
+    document.getElementById('safeDaily').textContent = fmt(rem / daysLeft);
+    document.getElementById('safeLabel').textContent = `المصروف اليومي المسموح (متبقي ${daysLeft} يوم)`;
+  } else {
+    document.getElementById('ringPct').textContent = '0%';
+    document.getElementById('ringBar').style.strokeDashoffset = 207.3;
+    document.getElementById('budgetSub').textContent = 'لم يتم تحديد ميزانية المعيشة بعد';
+    document.getElementById('safeDaily').textContent = fmt(0);
+    document.getElementById('safeLabel').textContent = 'حدد ميزانيتك لحساب المصروف اليومي';
+  }
+  renderTx(); renderArchive();
+}
+
+function renderTx(){
+  const bFilter = document.getElementById('filterBucket').value;
+  const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+  const list = state.tx.filter(t => (bFilter==='all' || t.bucket===bFilter) && (!q || t.merchant.toLowerCase().includes(q)));
+  const bNames = {living:'معيشة', bills:'باقات', installments:'أقساط', exceptional:'استثنائي', transfers:'تحويلات'};
+  document.getElementById('txList').innerHTML = list.length ? list.map(t => `
+    <div class="tx-item">
+      <div>
+        <div style="font-size:13px;font-weight:800">${t.merchant}</div>
+        <div class="tx-meta">${bNames[t.bucket]||'معيشة'} • ${t.date}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="tx-amt num secret" style="color:var(--rose)">-${fmt(t.amount, t.currency)}</div>
+        <button class="icon-btn" style="width:30px;height:30px;font-size:12px" onclick="deleteTx('${t.id}')">🗑</button>
+      </div>
+    </div>
+  `).join('') : '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px">لا توجد عمليات مسجلة بعد</div>';
+}
+
+function deleteTx(id){ state.tx = state.tx.filter(t=>t.id!==id); saveState(); renderAll(); toast('تم حذف العملية'); }
+
+function renderArchive(){
+  const months = getLast12Months();
+  const active = document.getElementById('activeMonth').value;
+  document.getElementById('monthsGrid').innerHTML = months.map(ym => {
+    const txs = state.tx.filter(t=>(t.date||'').startsWith(ym));
+    const liv = txs.filter(t=>t.bucket==='living').reduce((s,t)=>s+convertAmt(t.amount,t.currency,state.displayCurrency),0);
+    return `
+      <div class="month-card ${ym===active?'active':''}" onclick="document.getElementById('activeMonth').value='${ym}';renderAll();switchTab('home')">
+        <div style="font-size:12px;font-weight:800">${ym}</div>
+        <div class="num secret" style="font-size:15px;font-weight:900;color:var(--emerald);margin-top:4px">${fmt(liv)}</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${txs.length} عملية</div>
+      </div>`;
+  }).join('');
+}
+
+function importCsvFile(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    const lines = r.result.split(/\r?\n/).slice(1).filter(Boolean);
+    const parsed = [];
+    lines.forEach((ln, idx)=>{
+      const cols = ln.split(',');
+      if(cols.length >= 3){
+        const amt = Math.abs(parseFloat(cols[2]));
+        if(amt > 0) parsed.push({ id:'csv_'+idx+'_'+amt, date: cols[0].trim().slice(0,10), merchant: cols[1].trim(), amount: amt, currency: state.displayCurrency, bucket: classifyBucket(cols[1]), checked:true });
+      }
+    });
+    showSmsReview(parsed);
+  };
+  r.readAsText(f);
+}
+
+function exportCsv(){
+  if(!state.tx.length){ toast('لا توجد بيانات للتصدير'); return; }
+  const rows = [['التاريخ','التاجر','المبلغ','العملة','القسم'], ...state.tx.map(t=>[t.date, t.merchant, t.amount, t.currency, t.bucket])];
+  const csv = '\uFEFF' + rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'younis-flow-export.csv'; a.click();
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+}
+function jumpToBucket(b){ document.getElementById('filterBucket').value=b; renderTx(); switchTab('tx'); }
+function setDisplayCurrency(c){ state.displayCurrency=c; saveState(); renderAll(); }
+function toggleTheme(){ state.theme = state.theme==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', state.theme); saveState(); }
+function togglePrivacy(){ state.privacy = !state.privacy; document.body.classList.toggle('privacy-blur', state.privacy); saveState(); }
+function resetAllData(){ if(confirm('هل تريد تصفير جميع العمليات والميزانية؟')){ state.tx=[]; state.livingBudget=0; saveState(); renderAll(); toast('تم التصفير بالكامل'); } }
+
+(function init(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  if(state.privacy) document.body.classList.add('privacy-blur');
+  document.getElementById('displayCurrency').value = state.displayCurrency;
+  document.getElementById('verBadge').textContent = 'v' + APP_VERSION_NAME;
+  document.getElementById('updateUrlInput').value = state.updateCheckUrl || '';
+  const sel = document.getElementById('activeMonth');
+  getLast12Months().forEach(m => { const o = document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); });
+  if(window.AndroidBridge && window.AndroidBridge.isNativeApp && window.AndroidBridge.isNativeApp()){
+    document.getElementById('envBadge').textContent = 'v' + APP_VERSION_NAME + ' • متصل برسائل البنك';
+    document.getElementById('nativeStatusTag').textContent = 'متصل بصندوق SMS ✓';
+  }
+  fetchLiveRates(false);
+  checkForUpdates(false);
+  renderAll();
+})();
+</script>
+</body>
+</html>

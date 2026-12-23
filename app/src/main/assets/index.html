@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>يونس فلو — Younis Flow</title>
+<title>يونس فلو — Younis Flow v1.1</title>
 <style>
   :root {
     --bg: #06080E;
@@ -67,8 +67,7 @@
     width: 40px; height: 40px; border-radius: 13px;
     background: #070B14; border: 1px solid rgba(16,185,129,0.35);
     display: grid; place-items: center;
-    box-shadow: 0 6px 18px var(--emerald-glow);
-    flex-shrink: 0;
+    box-shadow: 0 6px 18px var(--emerald-glow); flex-shrink: 0;
   }
   .brand h1 { font-size: 16px; font-weight: 900; letter-spacing: -0.2px; display: flex; align-items: center; gap: 6px; }
   .brand-en { font-size: 10px; font-weight: 700; color: var(--cyan); letter-spacing: 0.4px; }
@@ -78,8 +77,7 @@
   .icon-btn {
     width: 36px; height: 36px; border-radius: 12px;
     border: 1px solid var(--border); background: var(--surface);
-    color: var(--text); display: grid; place-items: center; cursor: pointer;
-    transition: transform .15s;
+    color: var(--text); display: grid; place-items: center; cursor: pointer; transition: transform .15s;
   }
   .icon-btn:active { transform: scale(0.92); }
   .pill-select {
@@ -98,6 +96,48 @@
     border: 1px solid rgba(16,185,129,0.45);
   }
   .update-banner.show { display: flex; }
+
+  /* Collapsible Net Balance Accordion */
+  .balance-acc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; margin-bottom: 12px; overflow: hidden;
+    transition: border-color .2s;
+  }
+  .balance-acc.open { border-color: rgba(16, 185, 129, 0.35); }
+  .balance-head {
+    padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; user-select: none;
+  }
+  .balance-left { display: flex; align-items: center; gap: 10px; }
+  .balance-ico {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: rgba(16,185,129,0.14); color: var(--emerald);
+    display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
+  }
+  .balance-title { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+  .balance-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .balance-right { display: flex; align-items: center; gap: 10px; }
+  .balance-total { font-size: 17px; font-weight: 900; color: var(--text); }
+  .chev { font-size: 11px; color: var(--text-muted); transition: transform .25s ease; }
+  .balance-acc.open .chev { transform: rotate(180deg); color: var(--emerald); }
+  .balance-body {
+    display: none; padding: 0 14px 14px; border-top: 1px solid var(--border);
+  }
+  .balance-acc.open .balance-body { display: block; }
+  .wallets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .wallet-mini {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 11px;
+  }
+  .wallet-mini.vault { border-color: rgba(168,85,247,0.35); background: rgba(168,85,247,0.08); }
+  .w-lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; display: flex; justify-content: space-between; }
+  .w-val { font-size: 14px; font-weight: 900; margin-top: 4px; }
+  .income-bar {
+    margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px;
+  }
+  .acc-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 10px; }
 
   .hero-card {
     position: relative; overflow: hidden;
@@ -171,6 +211,7 @@
   .card-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
   .badge { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: var(--emerald); }
   .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+  .badge-rose { background: rgba(244, 63, 94, 0.15); color: var(--rose); }
 
   .rate-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -190,9 +231,9 @@
   }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .btn {
-    width: 100%; padding: 12px 16px; border-radius: 14px; border: none;
-    font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; padding: 11px 14px; border-radius: 14px; border: none;
+    font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .btn-primary { background: linear-gradient(135deg, #10B981, #059669); color: #052E16; }
   .btn-indigo { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #FFFFFF; }
@@ -232,12 +273,54 @@
   .modal-sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 26px; padding: 18px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-  .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 95; background: #10B981; color: #052E16; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 120; background: #10B981; color: #052E16; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+
+  /* PIN Lock Screen */
+  .pin-lock {
+    position: fixed; inset: 0; z-index: 110; background: var(--bg);
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+  }
+  .pin-lock.show { display: flex; }
+  .pin-dots { display: flex; gap: 14px; margin: 22px 0 28px; }
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--emerald); background: transparent; transition: background .15s; }
+  .pin-dot.filled { background: var(--emerald); box-shadow: 0 0 10px var(--emerald-glow); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; direction: ltr; }
+  .key-btn {
+    height: 60px; border-radius: 18px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 22px; font-weight: 800;
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .key-btn:active { background: var(--emerald); color: #052E16; }
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast"></div>
+
+<!-- PIN LOCK OVERLAY -->
+<div id="pinLock" class="pin-lock">
+  <div class="brand-logo" style="width:58px;height:58px;border-radius:18px;margin-bottom:12px">
+    <svg width="36" height="36" viewBox="0 0 108 108" fill="none">
+      <path d="M31 30 L54 56 L54 80" stroke="#10B981" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M77 30 C69 43 63 49 54 56" stroke="#06B6D4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="77" cy="30" r="5.5" fill="#34D399"/>
+    </svg>
+  </div>
+  <h2 style="font-size:18px;font-weight:900">يونس فلو محمي برقم سري</h2>
+  <div style="font-size:12px;color:var(--text-muted);margin-top:4px" id="pinPrompt">أدخل الرمز المكون من 4 أرقام</div>
+  <div class="pin-dots">
+    <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+    <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
+  </div>
+  <div class="keypad">
+    <button class="key-btn" onclick="pinKey('1')">1</button><button class="key-btn" onclick="pinKey('2')">2</button><button class="key-btn" onclick="pinKey('3')">3</button>
+    <button class="key-btn" onclick="pinKey('4')">4</button><button class="key-btn" onclick="pinKey('5')">5</button><button class="key-btn" onclick="pinKey('6')">6</button>
+    <button class="key-btn" onclick="pinKey('7')">7</button><button class="key-btn" onclick="pinKey('8')">8</button><button class="key-btn" onclick="pinKey('9')">9</button>
+    <button class="key-btn" style="font-size:13px;color:var(--text-muted)" onclick="pinClear()">مسح</button>
+    <button class="key-btn" onclick="pinKey('0')">0</button>
+    <button class="key-btn" style="font-size:16px" onclick="pinBack()">⌫</button>
+  </div>
+</div>
 
 <header class="topbar">
   <div class="brand">
@@ -251,7 +334,7 @@
     </div>
     <div>
       <h1>يونس فلو <span class="brand-en">YOUNIS FLOW</span></h1>
-      <div class="brand-sub"><span class="status-dot"></span><span id="envBadge">الإصدار 1.0 • شخصي وعائلي</span></div>
+      <div class="brand-sub"><span class="status-dot"></span><span id="envBadge">الإصدار 1.1 • شخصي وعائلي</span></div>
     </div>
   </div>
   <div class="top-actions">
@@ -270,7 +353,7 @@
   <!-- AUTO UPDATE BANNER -->
   <div id="updateBanner" class="update-banner">
     <div>
-      <div style="font-size:13px;font-weight:900;color:var(--emerald)">🚀 تحديث جديد متاح (<span id="newVerName">v1.1</span>)</div>
+      <div style="font-size:13px;font-weight:900;color:var(--emerald)">🚀 تحديث جديد متاح (<span id="newVerName">v1.2</span>)</div>
       <div style="font-size:11px;color:var(--text-muted);margin-top:2px" id="newVerNotes">تحسينات ومميزات جديدة بدون مسح بياناتك</div>
     </div>
     <button class="btn btn-primary btn-sm" onclick="downloadUpdate()">تحديث الآن</button>
@@ -278,6 +361,43 @@
 
   <!-- TAB 1: HOME -->
   <section id="tab-home" class="tab-panel active">
+
+    <!-- COLLAPSIBLE NET BALANCE & INCOME ACCORDION -->
+    <div id="balanceAcc" class="balance-acc">
+      <div class="balance-head" onclick="toggleBalanceAcc()">
+        <div class="balance-left">
+          <div class="balance-ico">💼</div>
+          <div>
+            <div class="balance-title">صافي رصيدك الإجمالي</div>
+            <div class="balance-sub">المتاح للصرف: <b class="num secret" id="availBalance" style="color:var(--emerald)">SAR 0.00</b></div>
+          </div>
+        </div>
+        <div class="balance-right">
+          <div class="balance-total num secret" id="netBalanceTotal">SAR 0.00</div>
+          <span class="chev">▼</span>
+        </div>
+      </div>
+      <div class="balance-body">
+        <div class="wallets-grid" id="walletsGrid"></div>
+        <div class="income-bar">
+          <div>
+            <div style="color:var(--text-muted)">دخل الشهر (الراتب + إضافي)</div>
+            <div class="num secret" style="font-size:14px;font-weight:900;color:var(--emerald)" id="monthIncomeVal">SAR 0.00</div>
+          </div>
+          <div style="text-align:left">
+            <div style="color:var(--text-muted)">صافي المتبقي من الدخل</div>
+            <div class="num secret" style="font-size:14px;font-weight:900" id="monthNetRemain">SAR 0.00</div>
+          </div>
+        </div>
+        <div class="acc-actions">
+          <button class="btn btn-ghost" style="padding:8px 6px;font-size:11px" onclick="openWalletsModal()">✏️ تعديل رصيد</button>
+          <button class="btn btn-primary" style="padding:8px 6px;font-size:11px" onclick="openIncomeModal()">💵 راتب / دخل</button>
+          <button class="btn btn-ghost" style="padding:8px 6px;font-size:11px" onclick="openTransferModal()">⇄ تحويل محفظة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO LIVING EXPENSE CARD -->
     <div class="hero-card">
       <div class="hero-top">
         <span class="hero-chip">🍽 صافي مصروف المعيشة (الشهر)</span>
@@ -413,7 +533,7 @@
     </div>
   </section>
 
-  <!-- TAB 4: ARCHIVE & SETTINGS -->
+  <!-- TAB 4: ARCHIVE, DEBTS, BACKUP, PIN & UPDATES -->
   <section id="tab-archive" class="tab-panel">
     <div class="card">
       <div class="card-head">
@@ -424,21 +544,51 @@
       <div class="months-grid" id="monthsGrid"></div>
     </div>
 
+    <!-- DEBTS: ليك وعليك -->
     <div class="card">
       <div class="card-head">
-        <div class="card-title">🔄 التحديثات التلقائية والإعدادات</div>
-        <span class="badge" id="verBadge">v1.0</span>
-      </div>
-      <div class="field">
-        <label>رابط ملف version.json على GitHub (لاكتشاف التحديثات تلقائياً)</label>
-        <input id="updateUrlInput" class="input num" style="font-size:11px" placeholder="https://raw.githubusercontent.com/USER/younis-flow/main/version.json" onchange="saveUpdateUrl(this.value)">
+        <div class="card-title">🤝 ليك وعليك (السلف والديون)</div>
+        <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ تسجيل</button>
       </div>
       <div class="row-2" style="margin-bottom:10px">
+        <div class="wallet-mini">
+          <div class="w-lbl"><span>ليك عند الناس</span><span style="color:var(--emerald)">↑</span></div>
+          <div class="w-val num secret" style="color:var(--emerald)" id="debtForMe">SAR 0.00</div>
+        </div>
+        <div class="wallet-mini">
+          <div class="w-lbl"><span>عليك للناس</span><span style="color:var(--rose)">↓</span></div>
+          <div class="w-val num secret" style="color:var(--rose)" id="debtOnMe">SAR 0.00</div>
+        </div>
+      </div>
+      <div id="debtsList"></div>
+    </div>
+
+    <!-- BACKUP & PIN SECURITY -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🛡️ الأمان والنسخ الاحتياطي</div>
+        <span class="badge" id="pinStatusBadge">القفل معطل</span>
+      </div>
+      <div class="row-2" style="margin-bottom:8px">
+        <button class="btn btn-ghost" onclick="backupJson()">💾 حفظ نسخة (JSON)</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('restoreFile').click()">📂 استعادة نسخة</button>
+        <input id="restoreFile" type="file" accept=".json" style="display:none" onchange="restoreJson(event)">
+      </div>
+      <button class="btn btn-indigo" id="pinToggleBtn" onclick="configurePin()">🔐 تفعيل قفل التطبيق (PIN)</button>
+    </div>
+
+    <!-- AUTO UPDATES & RESET -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔄 التحديثات التلقائية</div>
+        <span class="badge" id="verBadge">v1.1</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.5">
+        يتحقق التطبيق تلقائياً من أحدث إصدار عبر GitHub Releases، وعند وجود تحديث جديد يظهر لك إشعار مباشر للتثبيت بدون مسح بياناتك.
+      </div>
+      <div class="row-2">
         <button class="btn btn-primary" onclick="checkForUpdates(true)">التحقق من التحديثات</button>
         <button class="btn btn-ghost" style="color:var(--rose)" onclick="resetAllData()">تصفير البيانات</button>
-      </div>
-      <div style="font-size:11px;color:var(--text-muted);line-height:1.5">
-        بفضل تثبيت مفتاح التوقيع (Keystore) في التطبيق، أي إصدار جديد تقوم ببنائه سيتثبت فوق النسخة الحالية مباشرة بدون مسح أي بيانات.
       </div>
     </div>
   </section>
@@ -450,26 +600,37 @@
     <button class="nav-btn" data-tab="sms" onclick="switchTab('sms')"><span>💬</span><span>SMS</span></button>
     <button class="fab" onclick="openAddModal()">+</button>
     <button class="nav-btn" data-tab="tx" onclick="switchTab('tx')"><span>🧾</span><span>العمليات</span></button>
-    <button class="nav-btn" data-tab="archive" onclick="switchTab('archive')"><span>📊</span><span>الأرشيف</span></button>
+    <button class="nav-btn" data-tab="archive" onclick="switchTab('archive')"><span>📊</span><span>المزيد</span></button>
   </nav>
 </div>
 
-<!-- ADD / REVIEW MODAL -->
+<!-- ADD / REVIEW TRANSACTION MODAL -->
 <div id="addModal" class="modal-bg" onclick="if(event.target===this)closeModal('addModal')">
   <div class="modal-sheet">
     <div class="card-head">
       <div class="card-title">➕ إضافة ومراجعة عملية</div>
       <button class="icon-btn" onclick="closeModal('addModal')">✕</button>
     </div>
-    <div class="field">
-      <label>القسم</label>
-      <select id="mBucket" class="input">
-        <option value="living">1. مصروف المعيشة (أكل، شرب، يومي)</option>
-        <option value="bills">2. الباقات والفواتير (مفصول)</option>
-        <option value="installments">3. الأقساط والالتزامات (مفصول)</option>
-        <option value="exceptional">4. مصاريف استثنائية (مفصول)</option>
-        <option value="transfers">5. تحويلات أسرية وادخار (مفصول)</option>
-      </select>
+    <div class="row-2">
+      <div class="field">
+        <label>القسم</label>
+        <select id="mBucket" class="input">
+          <option value="living">1. مصروف المعيشة</option>
+          <option value="bills">2. الباقات والفواتير</option>
+          <option value="installments">3. الأقساط</option>
+          <option value="exceptional">4. استثنائي</option>
+          <option value="transfers">5. تحويلات وادخار</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>الخصم من محفظة</label>
+        <select id="mWallet" class="input">
+          <option value="bank_sar">حساب البنك (SAR)</option>
+          <option value="cash_sar">الكاش (SAR)</option>
+          <option value="egp_wallet">رصيد مصر (EGP)</option>
+          <option value="savings">حصالة التوفير (SAR)</option>
+        </select>
+      </div>
     </div>
     <div class="row-2">
       <div class="field"><label>المبلغ</label><input id="mAmount" type="number" step="0.01" class="input num" placeholder="0.00"></div>
@@ -488,13 +649,92 @@
   </div>
 </div>
 
+<!-- EDIT WALLETS MODAL -->
+<div id="walletsModal" class="modal-bg" onclick="if(event.target===this)closeModal('walletsModal')">
+  <div class="modal-sheet">
+    <div class="card-head"><div class="card-title">💼 تعديل أرصدة المحافظ</div><button class="icon-btn" onclick="closeModal('walletsModal')">✕</button></div>
+    <div class="field"><label>حساب البنك الرئيسي (SAR)</label><input id="wBankSar" type="number" step="0.01" class="input num"></div>
+    <div class="field"><label>الكاش في الجيب (SAR)</label><input id="wCashSar" type="number" step="0.01" class="input num"></div>
+    <div class="field"><label>رصيد مصر / إنستا باي (EGP)</label><input id="wEgp" type="number" step="0.01" class="input num"></div>
+    <div class="field"><label>حصالة التوفير والادخار (SAR — معزول عن المتاح للصرف)</label><input id="wSavings" type="number" step="0.01" class="input num"></div>
+    <button class="btn btn-primary" onclick="saveWallets()">حفظ الأرصدة</button>
+  </div>
+</div>
+
+<!-- RECORD SALARY / INCOME MODAL -->
+<div id="incomeModal" class="modal-bg" onclick="if(event.target===this)closeModal('incomeModal')">
+  <div class="modal-sheet">
+    <div class="card-head"><div class="card-title">💵 تسجيل راتب أو دخل إضافي</div><button class="icon-btn" onclick="closeModal('incomeModal')">✕</button></div>
+    <div class="field"><label>الوصف</label><input id="incTitle" class="input" value="الراتب الشهري"></div>
+    <div class="row-2">
+      <div class="field"><label>المبلغ</label><input id="incAmt" type="number" step="0.01" class="input num" placeholder="0.00"></div>
+      <div class="field"><label>يُضاف إلى محفظة</label>
+        <select id="incWallet" class="input">
+          <option value="bank_sar">حساب البنك (SAR)</option>
+          <option value="cash_sar">الكاش (SAR)</option>
+          <option value="egp_wallet">رصيد مصر (EGP)</option>
+          <option value="savings">حصالة التوفير (SAR)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>التاريخ</label><input id="incDate" type="date" class="input"></div>
+    <button class="btn btn-primary" onclick="saveIncome()">إضافة الدخل للرصيد ✅</button>
+  </div>
+</div>
+
+<!-- INTERNAL WALLET TRANSFER MODAL -->
+<div id="transferModal" class="modal-bg" onclick="if(event.target===this)closeModal('transferModal')">
+  <div class="modal-sheet">
+    <div class="card-head"><div class="card-title">⇄ تحويل بين محافظك (لا يُحسب مصروف)</div><button class="icon-btn" onclick="closeModal('transferModal')">✕</button></div>
+    <div class="row-2">
+      <div class="field"><label>من محفظة</label>
+        <select id="trFrom" class="input">
+          <option value="bank_sar">حساب البنك (SAR)</option>
+          <option value="cash_sar">الكاش (SAR)</option>
+          <option value="egp_wallet">رصيد مصر (EGP)</option>
+          <option value="savings">حصالة التوفير (SAR)</option>
+        </select>
+      </div>
+      <div class="field"><label>إلى محفظة</label>
+        <select id="trTo" class="input">
+          <option value="cash_sar">الكاش (SAR)</option>
+          <option value="savings">حصالة التوفير (SAR)</option>
+          <option value="bank_sar">حساب البنك (SAR)</option>
+          <option value="egp_wallet">رصيد مصر (EGP)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>المبلغ المحوّل</label><input id="trAmt" type="number" step="0.01" class="input num" placeholder="0.00"></div>
+    <button class="btn btn-primary" onclick="executeWalletTransfer()">تنفيذ التحويل ⇄</button>
+  </div>
+</div>
+
+<!-- DEBT MODAL -->
+<div id="debtModal" class="modal-bg" onclick="if(event.target===this)closeModal('debtModal')">
+  <div class="modal-sheet">
+    <div class="card-head"><div class="card-title">🤝 تسجيل سلفة / دين</div><button class="icon-btn" onclick="closeModal('debtModal')">✕</button></div>
+    <div class="field"><label>النوع</label>
+      <select id="dType" class="input">
+        <option value="for_me">ليك عند شخص (أسلفت أحداً)</option>
+        <option value="on_me">عليك لشخص (استلفت من أحد)</option>
+      </select>
+    </div>
+    <div class="field"><label>اسم الشخص</label><input id="dPerson" class="input" placeholder="مثال: أحمد / زميل العمل"></div>
+    <div class="row-2">
+      <div class="field"><label>المبلغ</label><input id="dAmt" type="number" step="0.01" class="input num" placeholder="0.00"></div>
+      <div class="field"><label>العملة</label>
+        <select id="dCur" class="input"><option value="SAR">SAR</option><option value="EGP">EGP</option><option value="USD">USD</option></select>
+      </div>
+    </div>
+    <div class="field"><label>ملاحظة (اختياري)</label><input id="dNote" class="input" placeholder="مثال: غداء / مشوار"></div>
+    <button class="btn btn-primary" onclick="saveDebt()">حفظ</button>
+  </div>
+</div>
+
 <!-- BUDGET MODAL -->
 <div id="budgetModal" class="modal-bg" onclick="if(event.target===this)closeModal('budgetModal')">
   <div class="modal-sheet">
-    <div class="card-head">
-      <div class="card-title">🎯 ميزانية المعيشة ودورة الراتب</div>
-      <button class="icon-btn" onclick="closeModal('budgetModal')">✕</button>
-    </div>
+    <div class="card-head"><div class="card-title">🎯 ميزانية المعيشة ودورة الراتب</div><button class="icon-btn" onclick="closeModal('budgetModal')">✕</button></div>
     <div class="field"><label>ميزانية المعيشة الشهرية (أكل وشرب فقط)</label><input id="bAmount" type="number" class="input num" placeholder="مثال: 2500"></div>
     <div class="field"><label>يوم نزول الراتب (بداية الدورة)</label><input id="bDay" type="number" min="1" max="28" class="input num" value="27"></div>
     <button class="btn btn-primary" onclick="saveBudget()">حفظ الميزانية</button>
@@ -502,8 +742,8 @@
 </div>
 
 <script>
-const APP_VERSION_CODE = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? window.AndroidBridge.getAppVersionCode() : 1;
-const APP_VERSION_NAME = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? window.AndroidBridge.getAppVersionName() : '1.0';
+const APP_VERSION_CODE = (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) ? window.AndroidBridge.getAppVersionCode() : 2;
+const APP_VERSION_NAME = (window.AndroidBridge && window.AndroidBridge.getAppVersionName) ? window.AndroidBridge.getAppVersionName() : '1.1';
 const STORAGE_KEY = 'younis_flow_state_v1';
 let memStore = {};
 function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return memStore[k]||null; } }
@@ -515,6 +755,15 @@ const DEFAULT_STATE = {
   displayCurrency: 'SAR',
   livingBudget: 0,
   salaryDay: 27,
+  wallets: {
+    bank_sar: { name:'حساب البنك', cur:'SAR', bal:0, isVault:false },
+    cash_sar: { name:'الكاش', cur:'SAR', bal:0, isVault:false },
+    egp_wallet: { name:'رصيد مصر', cur:'EGP', bal:0, isVault:false },
+    savings: { name:'حصالة التوفير', cur:'SAR', bal:0, isVault:true }
+  },
+  incomes: [],
+  debts: [],
+  pinCode: '',
   tx: [],
   fxBaseToEgp: { SAR: 13.05, AED: 13.32, KWD: 159.5, USD: 48.95 },
   fxLastFetch: 0,
@@ -555,11 +804,18 @@ let state = loadState();
 let pendingParsedSms = [];
 let confirmReady = false;
 let latestApkUrl = '';
+let pinBuffer = '';
 
 function loadState(){
   try {
     const raw = safeGet(STORAGE_KEY);
-    return raw ? Object.assign({}, DEFAULT_STATE, JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+    if(!merged.wallets) merged.wallets = JSON.parse(JSON.stringify(DEFAULT_STATE.wallets));
+    if(!merged.incomes) merged.incomes = [];
+    if(!merged.debts) merged.debts = [];
+    return merged;
   } catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
 }
 function saveState(){ safeSet(STORAGE_KEY, JSON.stringify(state)); }
@@ -570,43 +826,194 @@ function toast(msg){
   clearTimeout(window._t); window._t = setTimeout(()=> el.style.display='none', 2600);
 }
 
-/* Auto Update Checker */
-function saveUpdateUrl(url){
-  state.updateCheckUrl = (url||'').trim();
-  saveState();
-  toast('تم حفظ رابط التحديثات');
+/* PIN Lock Logic */
+function pinKey(d){
+  if(pinBuffer.length >= 4) return;
+  pinBuffer += d;
+  updatePinDots();
+  if(pinBuffer.length === 4){
+    if(pinBuffer === state.pinCode){
+      document.getElementById('pinLock').classList.remove('show');
+      pinBuffer = ''; updatePinDots();
+    } else {
+      document.getElementById('pinPrompt').textContent = 'الرمز غير صحيح — حاول مرة أخرى';
+      document.getElementById('pinPrompt').style.color = '#F43F5E';
+      setTimeout(()=>{ pinBuffer = ''; updatePinDots(); }, 350);
+    }
+  }
+}
+function pinBack(){ pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
+function pinClear(){ pinBuffer = ''; updatePinDots(); }
+function updatePinDots(){
+  for(let i=0;i<4;i++) document.getElementById('pd'+i).classList.toggle('filled', i < pinBuffer.length);
+}
+function configurePin(){
+  if(state.pinCode){
+    if(confirm('هل تريد إلغاء القفل بالرقم السري (PIN)؟')){
+      state.pinCode = ''; saveState(); renderPinState(); toast('تم إلغاء القفل');
+    }
+    return;
+  }
+  const p = prompt('أدخل رمزاً سرياً جديداً مكوناً من 4 أرقام:');
+  if(!p) return;
+  if(!/^\d{4}$/.test(p.trim())){ toast('يجب إدخال 4 أرقام بالضبط'); return; }
+  state.pinCode = p.trim(); saveState(); renderPinState(); toast('تم تفعيل القفل بنجاح 🔐');
+}
+function renderPinState(){
+  const on = !!state.pinCode;
+  document.getElementById('pinStatusBadge').textContent = on ? 'القفل مفعّل 🔐' : 'القفل معطل';
+  document.getElementById('pinToggleBtn').textContent = on ? '🔓 إلغاء قفل التطبيق (PIN)' : '🔐 تفعيل قفل التطبيق (PIN)';
+}
+
+/* Collapsible Balance & Wallets */
+function toggleBalanceAcc(){ document.getElementById('balanceAcc').classList.toggle('open'); }
+function openWalletsModal(){
+  document.getElementById('wBankSar').value = state.wallets.bank_sar.bal;
+  document.getElementById('wCashSar').value = state.wallets.cash_sar.bal;
+  document.getElementById('wEgp').value = state.wallets.egp_wallet.bal;
+  document.getElementById('wSavings').value = state.wallets.savings.bal;
+  document.getElementById('walletsModal').classList.add('open');
+}
+function saveWallets(){
+  state.wallets.bank_sar.bal = parseFloat(document.getElementById('wBankSar').value) || 0;
+  state.wallets.cash_sar.bal = parseFloat(document.getElementById('wCashSar').value) || 0;
+  state.wallets.egp_wallet.bal = parseFloat(document.getElementById('wEgp').value) || 0;
+  state.wallets.savings.bal = parseFloat(document.getElementById('wSavings').value) || 0;
+  saveState(); closeModal('walletsModal'); renderAll(); toast('تم تحديث الأرصدة ✅');
+}
+
+function openIncomeModal(){
+  document.getElementById('incAmt').value = '';
+  document.getElementById('incDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('incomeModal').classList.add('open');
+}
+function saveIncome(){
+  const amt = parseFloat(document.getElementById('incAmt').value);
+  if(!amt || amt <= 0){ toast('أدخل مبلغ الدخل'); return; }
+  const wId = document.getElementById('incWallet').value;
+  const w = state.wallets[wId];
+  const date = document.getElementById('incDate').value || new Date().toISOString().slice(0,10);
+  const title = document.getElementById('incTitle').value.trim() || 'دخل';
+  w.bal = +(w.bal + amt).toFixed(2);
+  state.incomes.unshift({ id:'inc_'+Date.now(), title, amount:amt, currency:w.cur, wallet:wId, date });
+  saveState(); closeModal('incomeModal'); renderAll(); toast('تم إضافة الدخل للرصيد 💵');
+}
+
+function openTransferModal(){
+  document.getElementById('trAmt').value = '';
+  document.getElementById('transferModal').classList.add('open');
+}
+function executeWalletTransfer(){
+  const fromId = document.getElementById('trFrom').value;
+  const toId = document.getElementById('trTo').value;
+  const amt = parseFloat(document.getElementById('trAmt').value);
+  if(fromId === toId){ toast('اختر محفظتين مختلفتين'); return; }
+  if(!amt || amt <= 0){ toast('أدخل مبلغاً صحيحاً'); return; }
+  const wFrom = state.wallets[fromId], wTo = state.wallets[toId];
+  const converted = convertAmt(amt, wFrom.cur, wTo.cur);
+  wFrom.bal = +(wFrom.bal - amt).toFixed(2);
+  wTo.bal = +(wTo.bal + converted).toFixed(2);
+  saveState(); closeModal('transferModal'); renderAll(); toast('تم التحويل بين المحافظ ⇄');
+}
+
+/* Debts (ليك وعليك) */
+function openDebtModal(){
+  document.getElementById('dPerson').value = '';
+  document.getElementById('dAmt').value = '';
+  document.getElementById('dNote').value = '';
+  document.getElementById('debtModal').classList.add('open');
+}
+function saveDebt(){
+  const person = document.getElementById('dPerson').value.trim();
+  const amt = parseFloat(document.getElementById('dAmt').value);
+  if(!person || !amt || amt <= 0){ toast('أدخل الاسم والمبلغ'); return; }
+  state.debts.unshift({
+    id: 'dbt_' + Date.now(),
+    type: document.getElementById('dType').value,
+    person, amount: amt,
+    currency: document.getElementById('dCur').value,
+    note: document.getElementById('dNote').value.trim(),
+    date: new Date().toISOString().slice(0,10)
+  });
+  saveState(); closeModal('debtModal'); renderAll(); toast('تم التسجيل في ليك وعليك');
+}
+function settleDebt(id){
+  const d = state.debts.find(x=>x.id===id); if(!d) return;
+  if(confirm(`تأكيد سداد ${fmt(d.amount, d.currency)} (${d.person}) وتحديث رصيد البنك؟`)){
+    const w = d.currency === 'EGP' ? state.wallets.egp_wallet : state.wallets.bank_sar;
+    const delta = convertAmt(d.amount, d.currency, w.cur);
+    w.bal = +(w.bal + (d.type === 'for_me' ? delta : -delta)).toFixed(2);
+    state.debts = state.debts.filter(x=>x.id!==id);
+    saveState(); renderAll(); toast('تم السداد وتحديث الرصيد ✅');
+  }
+}
+
+/* Backup & Restore JSON */
+function backupJson(){
+  const a = document.createElement('a');
+  const dataStr = JSON.stringify(state, null, 2);
+  a.href = URL.createObjectURL(new Blob([dataStr], {type:'application/json'}));
+  a.download = 'younis-flow-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  toast('تم حفظ ملف النسخة الاحتياطية 💾');
+}
+function restoreJson(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try {
+      const imported = JSON.parse(r.result);
+      if(!imported || typeof imported !== 'object') throw new Error();
+      if(confirm('هل تريد استعادة هذه النسخة الاحتياطية واستبدال البيانات الحالية؟')){
+        state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), imported);
+        saveState(); renderAll(); renderPinState(); toast('تمت استعادة بياناتك بنجاح ✅');
+      }
+    } catch(err){ toast('ملف النسخة الاحتياطية غير صالح'); }
+  };
+  r.readAsText(f);
+}
+
+/* Auto Update Checker via GitHub Releases API (Zero user setup) */
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/ebrahim2/Younisflow/releases/latest';
+
+function isNewerVersion(latestTag, currentVer){
+  const clean = s => String(s||'').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+  const a = clean(latestTag), b = clean(currentVer);
+  const len = Math.max(a.length, b.length);
+  for(let i = 0; i < len; i++){
+    const va = a[i] || 0, vb = b[i] || 0;
+    if(va > vb) return true;
+    if(va < vb) return false;
+  }
+  return false;
 }
 
 async function checkForUpdates(manual){
-  const url = state.updateCheckUrl;
-  if(!url){
-    if(manual) toast('أضف رابط version.json من GitHub أولاً');
-    return;
-  }
   try {
-    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const res = await fetch(GITHUB_RELEASES_API, {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    if(data && Number(data.versionCode) > APP_VERSION_CODE){
-      latestApkUrl = data.apkUrl || '';
-      document.getElementById('newVerName').textContent = 'v' + (data.versionName || data.versionCode);
-      document.getElementById('newVerNotes').textContent = data.notes || 'إصدار جديد متاح للتحميل';
+    const latestTag = data.tag_name || data.name || '';
+    if(latestTag && isNewerVersion(latestTag, APP_VERSION_NAME)){
+      const apkAsset = (data.assets || []).find(a => (a.name || '').toLowerCase().endsWith('.apk'));
+      latestApkUrl = apkAsset ? apkAsset.browser_download_url : (data.html_url || '');
+      document.getElementById('newVerName').textContent = latestTag.startsWith('v') ? latestTag : ('v' + latestTag);
+      document.getElementById('newVerNotes').textContent = (data.body || 'تحسينات ومميزات جديدة بدون مسح بياناتك').split('\n')[0].slice(0, 90);
       document.getElementById('updateBanner').classList.add('show');
       if(manual) toast('يوجد تحديث جديد متاح 🚀');
     } else if(manual){
       toast('أنت على أحدث إصدار بالفعل (v' + APP_VERSION_NAME + ') ✅');
     }
   } catch(e){
-    if(manual) toast('تعذر الاتصال برابط التحديثات');
+    if(manual) toast('تعذر الاتصال بالإنترنت للتحقق من التحديثات');
   }
 }
-
 function downloadUpdate(){
   if(!latestApkUrl){ toast('رابط تحميل الـ APK غير محدد في version.json'); return; }
-  if(window.AndroidBridge && window.AndroidBridge.openExternalUrl){
-    window.AndroidBridge.openExternalUrl(latestApkUrl);
-  } else {
-    window.open(latestApkUrl, '_blank');
-  }
+  if(window.AndroidBridge && window.AndroidBridge.openExternalUrl){ window.AndroidBridge.openExternalUrl(latestApkUrl); }
+  else { window.open(latestApkUrl, '_blank'); }
 }
 
 function getLast12Months(){
@@ -617,14 +1024,12 @@ function getLast12Months(){
   }
   return arr;
 }
-
 function convertAmt(amount, fromCur, toCur){
   if(fromCur === toCur) return amount;
   const rFrom = state.fxBaseToEgp[fromCur] || (fromCur==='EGP'?1:13);
   const rTo = state.fxBaseToEgp[toCur] || (toCur==='EGP'?1:13);
   return (amount * rFrom) / rTo;
 }
-
 function fmt(val, cur){
   const c = cur || state.displayCurrency;
   return c + ' ' + Number(val||0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -640,42 +1045,29 @@ function classifyBucket(text){
 }
 
 function parseSingleSms(raw, fallbackTs){
-  const txt = (raw||'').trim();
-  if(!txt) return null;
+  const txt = (raw||'').trim(); if(!txt) return null;
   const amtMatch = txt.match(/(?:بـ|مبلغ|amount|sar|egp|usd|aed|kwd)?\s*([0-9]+(?:[.,][0-9]{1,2})?)\s*(SAR|EGP|USD|AED|KWD|ر\.س|ج\.م|ريال|جنيه)/i)
     || txt.match(/(SAR|EGP|USD|AED|KWD)\s*([0-9]+(?:[.,][0-9]{1,2})?)/i);
   if(!amtMatch) return null;
   let amount = 0, cur = 'SAR';
-  if(/^(SAR|EGP|USD|AED|KWD)$/i.test(amtMatch[1])){
-    cur = amtMatch[1].toUpperCase(); amount = parseFloat(amtMatch[2].replace(',',''));
-  } else {
-    amount = parseFloat(amtMatch[1].replace(',',''));
-    const cRaw = amtMatch[2].toUpperCase();
-    cur = /ج\.م|جنيه/.test(cRaw) ? 'EGP' : (/ر\.س|ريال/.test(cRaw) ? 'SAR' : cRaw);
-  }
+  if(/^(SAR|EGP|USD|AED|KWD)$/i.test(amtMatch[1])){ cur = amtMatch[1].toUpperCase(); amount = parseFloat(amtMatch[2].replace(',','')); }
+  else { amount = parseFloat(amtMatch[1].replace(',','')); const cRaw = amtMatch[2].toUpperCase(); cur = /ج\.م|جنيه/.test(cRaw) ? 'EGP' : (/ر\.س|ريال/.test(cRaw) ? 'SAR' : cRaw); }
   if(!amount || isNaN(amount)) return null;
 
   let dateStr = new Date(fallbackTs || Date.now()).toISOString().slice(0,10);
   const dMatch = txt.match(/(\d{2})\/(\d{2})\/(\d{2,4})/);
-  if(dMatch){
-    const yr = dMatch[3].length === 2 ? '20'+dMatch[3] : dMatch[3];
-    dateStr = `${yr}-${dMatch[2]}-${dMatch[1]}`;
-  }
+  if(dMatch){ const yr = dMatch[3].length === 2 ? '20'+dMatch[3] : dMatch[3]; dateStr = `${yr}-${dMatch[2]}-${dMatch[1]}`; }
 
   let merchant = 'عملية بنكية';
   const lines = txt.split(/\n/).map(s=>s.trim()).filter(Boolean);
   const fromLines = lines.filter(l => /^من\s*/.test(l) && !/^من\s*\d+\*/.test(l));
-  if(fromLines.length){
-    merchant = fromLines[fromLines.length-1].replace(/^من\s*/, '').trim();
-  } else {
-    const atMatch = txt.match(/(?:at|لدى|في)\s+([^\n]+)/i);
-    if(atMatch) merchant = atMatch[1].trim();
-  }
+  if(fromLines.length) merchant = fromLines[fromLines.length-1].replace(/^من\s*/, '').trim();
+  else { const atMatch = txt.match(/(?:at|لدى|في)\s+([^\n]+)/i); if(atMatch) merchant = atMatch[1].trim(); }
 
   return {
     id: 'sms_' + dateStr + '_' + amount + '_' + merchant.slice(0,10),
     amount, currency: cur, merchant, date: dateStr,
-    bucket: classifyBucket(txt), checked: true, raw: txt
+    bucket: classifyBucket(txt), wallet: cur === 'EGP' ? 'egp_wallet' : 'bank_sar', checked: true, raw: txt
   };
 }
 
@@ -721,6 +1113,10 @@ function showSmsReview(list){
 function confirmParsedSms(){
   const selected = pendingParsedSms.filter(p=>p.checked);
   if(!selected.length){ toast('اختر عملية واحدة على الأقل'); return; }
+  selected.forEach(t => {
+    const w = state.wallets[t.wallet || 'bank_sar'];
+    if(w && w.bal > 0) w.bal = +(w.bal - convertAmt(t.amount, t.currency, w.cur)).toFixed(2);
+  });
   state.tx = [...selected, ...state.tx];
   saveState();
   pendingParsedSms = [];
@@ -731,46 +1127,23 @@ function confirmParsedSms(){
 }
 
 function pullNativeSms(months){
-  if(window.AndroidBridge && window.AndroidBridge.readBankSms){
-    handleNativeBatch(window.AndroidBridge.readBankSms(months));
-  } else {
-    toast('هذه الميزة تعمل داخل تطبيق الأندرويد (APK) المثبت على هاتفك');
-  }
+  if(window.AndroidBridge && window.AndroidBridge.readBankSms){ handleNativeBatch(window.AndroidBridge.readBankSms(months)); }
+  else { toast('هذه الميزة تعمل داخل تطبيق الأندرويد (APK) المثبت على هاتفك'); }
 }
-
 function handleNativeBatch(jsonStr){
   try {
     const data = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
-    if(data.error){
-      if(data.error !== 'REQUESTING_PERMISSION') toast('تأكد من تفعيل صلاحية الرسائل في الإعدادات');
-      return;
-    }
+    if(data.error){ if(data.error !== 'REQUESTING_PERMISSION') toast('تأكد من تفعيل صلاحية الرسائل'); return; }
     showSmsReview(data.map(m => parseSingleSms(m.body, m.date)).filter(Boolean));
   } catch(e){ toast('تعذر قراءة الرسائل'); }
 }
-
 window.onNativeSmsBatch = handleNativeBatch;
 window.onNativeSmsReceived = function(jsonStr){
-  try {
-    const obj = JSON.parse(jsonStr);
-    const p = parseSingleSms(obj.body, obj.date);
-    if(p){ showSmsReview([p]); toast('وصلت رسالة بنك جديدة للمراجعة 📩'); }
-  } catch(e){}
+  try { const obj = JSON.parse(jsonStr); const p = parseSingleSms(obj.body, obj.date); if(p){ showSmsReview([p]); toast('وصلت رسالة بنك جديدة 📩'); } } catch(e){}
 };
 
 function loadSampleSms(){
-  document.getElementById('smsInput').value =
-`شراء-POS
-بـ22.70 SAR
-منKHAN AL K
-مدى-باي*4432
-18/12/26 14:09
-شراء محلي عبر الانترنت
-بـ611.72 SAR
-من9006*
-منWingie Ar
-مدى*4432
-18/12/26 11:32`;
+  document.getElementById('smsInput').value = `شراء-POS\nبـ22.70 SAR\nمنKHAN AL K\nمدى-باي*4432\n18/12/26 14:09\nشراء محلي عبر الانترنت\nبـ611.72 SAR\nمن9006*\nمنWingie Ar\nمدى*4432\n18/12/26 11:32`;
   toast('تم تحميل رسائلك — اضغط تحليل ومراجعة');
 }
 
@@ -783,22 +1156,16 @@ function parseQuickText(){
   openAddModal({ amount: amt, merchant, bucket: classifyBucket(txt), currency: state.displayCurrency });
   document.getElementById('quickText').value = '';
 }
-
 function startVoiceEntry(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ toast('استخدم مايكروفون الكيبورد داخل خانة الكتابة'); document.getElementById('quickText').focus(); return; }
   const btn = document.getElementById('homeMicBtn');
   try {
-    const rec = new SR();
-    rec.lang = 'ar-SA'; rec.interimResults = false;
+    const rec = new SR(); rec.lang = 'ar-SA'; rec.interimResults = false;
     btn.classList.add('listening');
     const timer = setTimeout(()=>{ try{rec.stop();}catch(e){} btn.classList.remove('listening'); }, 8000);
-    rec.onresult = (e)=>{
-      clearTimeout(timer); btn.classList.remove('listening');
-      document.getElementById('quickText').value = e.results[0][0].transcript;
-      parseQuickText();
-    };
-    rec.onerror = ()=>{ clearTimeout(timer); btn.classList.remove('listening'); toast('تعذر التقاط الصوت — يمكنك استخدام مايك الكيبورد'); };
+    rec.onresult = (e)=>{ clearTimeout(timer); btn.classList.remove('listening'); document.getElementById('quickText').value = e.results[0][0].transcript; parseQuickText(); };
+    rec.onerror = ()=>{ clearTimeout(timer); btn.classList.remove('listening'); toast('تعذر التقاط الصوت — استخدم مايك الكيبورد'); };
     rec.onend = ()=>{ clearTimeout(timer); btn.classList.remove('listening'); };
     rec.start();
   } catch(e){ btn.classList.remove('listening'); toast('استخدم مايك الكيبورد'); }
@@ -813,6 +1180,7 @@ function openAddModal(preset){
   document.getElementById('mMerchant').value = preset?.merchant || '';
   document.getElementById('mBucket').value = preset?.bucket || 'living';
   document.getElementById('mCurrency').value = preset?.currency || state.displayCurrency;
+  document.getElementById('mWallet').value = preset?.currency === 'EGP' ? 'egp_wallet' : 'bank_sar';
   document.getElementById('mDate').value = new Date().toISOString().slice(0,10);
   document.getElementById('addModal').classList.add('open');
 }
@@ -821,6 +1189,7 @@ function stepConfirmTx(){
   const amt = parseFloat(document.getElementById('mAmount').value);
   const merchant = document.getElementById('mMerchant').value.trim() || 'عملية';
   const bucket = document.getElementById('mBucket').value;
+  const wallet = document.getElementById('mWallet').value;
   const cur = document.getElementById('mCurrency').value;
   const date = document.getElementById('mDate').value || new Date().toISOString().slice(0,10);
   if(!amt || amt <= 0){ toast('أدخل مبلغاً صحيحاً'); return; }
@@ -829,14 +1198,16 @@ function stepConfirmTx(){
   if(!confirmReady){
     confirmReady = true;
     const box = document.getElementById('confirmBox');
-    box.innerHTML = `<strong>تأكيد البيانات قبل التسجيل:</strong><br>المبلغ: <b>${fmt(amt, cur)}</b> • التاجر: <b>${merchant}</b><br>القسم: <b>${names[bucket]}</b> • التاريخ: <b>${date}</b>`;
+    box.innerHTML = `<strong>تأكيد البيانات قبل التسجيل:</strong><br>المبلغ: <b>${fmt(amt, cur)}</b> • المحفظة: <b>${state.wallets[wallet].name}</b><br>التاجر: <b>${merchant}</b> • القسم: <b>${names[bucket]}</b>`;
     box.style.display = 'block';
     document.getElementById('mActionBtn').textContent = 'تأكيد وحفظ نهائي ✅';
     document.getElementById('mActionBtn').className = 'btn btn-primary';
     return;
   }
-  state.tx.unshift({ id:'man_'+Date.now(), amount:amt, currency:cur, merchant, bucket, date });
-  saveState(); closeModal('addModal'); toast('تم الحفظ بنجاح ✅'); renderAll();
+  const w = state.wallets[wallet];
+  if(w) w.bal = +(w.bal - convertAmt(amt, cur, w.cur)).toFixed(2);
+  state.tx.unshift({ id:'man_'+Date.now(), amount:amt, currency:cur, merchant, bucket, wallet, date });
+  saveState(); closeModal('addModal'); toast('تم الحفظ وخصم المبلغ من المحفظة ✅'); renderAll();
 }
 
 function openBudgetModal(){
@@ -858,17 +1229,13 @@ async function fetchLiveRates(force){
     const res = await fetch('https://open.er-api.com/v6/latest/EGP');
     const data = await res.json();
     if(data && data.rates){
-      ['SAR','AED','KWD','USD'].forEach(c => {
-        if(data.rates[c]) state.fxBaseToEgp[c] = +(1 / data.rates[c]).toFixed(4);
-      });
-      state.fxLastFetch = Date.now();
-      saveState();
+      ['SAR','AED','KWD','USD'].forEach(c => { if(data.rates[c]) state.fxBaseToEgp[c] = +(1 / data.rates[c]).toFixed(4); });
+      state.fxLastFetch = Date.now(); saveState();
       if(force) toast('تم تحديث الأسعار الحية ✅');
     }
   } catch(e){ if(force) toast('أوفلاين — يتم عرض آخر أسعار محفوظة'); }
   renderFx();
 }
-
 function renderFx(){
   const from = document.getElementById('fxFrom').value;
   const amt = parseFloat(document.getElementById('fxAmount').value) || 1000;
@@ -900,10 +1267,8 @@ function renderFx(){
     </div>
   `).join('');
 }
-
 function editFx(id, curRate, curFee){
-  const r = prompt('أدخل سعر الصرف الفعلي الآن:', curRate);
-  if(r === null) return;
+  const r = prompt('أدخل سعر الصرف الفعلي الآن:', curRate); if(r === null) return;
   const f = prompt('رسوم التحويل (0 لو مجاني):', curFee);
   state.fxOverrides[id] = { rate: parseFloat(r)||curRate, fee: parseFloat(f)||0 };
   saveState(); renderFx(); toast('تم تثبيت السعر بنجاح');
@@ -914,13 +1279,41 @@ function renderAll(){
   const monthTx = state.tx.filter(t => (t.date||'').startsWith(ym));
   const sums = { living:0, bills:0, installments:0, exceptional:0, transfers:0 };
   monthTx.forEach(t => { sums[t.bucket] = (sums[t.bucket]||0) + convertAmt(t.amount, t.currency, state.displayCurrency); });
+  const totalOut = sums.living + sums.bills + sums.installments + sums.exceptional + sums.transfers;
 
+  // Render Collapsible Net Balance & Wallets
+  let netTotal = 0, availTotal = 0;
+  const wEntries = Object.entries(state.wallets);
+  wEntries.forEach(([id, w]) => {
+    const valDisp = convertAmt(w.bal, w.cur, state.displayCurrency);
+    netTotal += valDisp;
+    if(!w.isVault) availTotal += valDisp;
+  });
+  document.getElementById('netBalanceTotal').textContent = fmt(netTotal);
+  document.getElementById('availBalance').textContent = fmt(availTotal);
+  document.getElementById('walletsGrid').innerHTML = wEntries.map(([id, w]) => `
+    <div class="wallet-mini ${w.isVault?'vault':''}">
+      <div class="w-lbl"><span>${w.name}</span><span>${w.isVault?'🔒 توفير':w.cur}</span></div>
+      <div class="w-val num secret">${fmt(w.bal, w.cur)}</div>
+    </div>
+  `).join('');
+
+  const monthInc = (state.incomes||[]).filter(x => (x.date||'').startsWith(ym))
+    .reduce((s,x)=> s + convertAmt(x.amount, x.currency, state.displayCurrency), 0);
+  const netRem = monthInc - totalOut;
+  document.getElementById('monthIncomeVal').textContent = fmt(monthInc);
+  const remEl = document.getElementById('monthNetRemain');
+  remEl.textContent = fmt(netRem);
+  remEl.style.color = netRem < 0 ? '#F43F5E' : '#10B981';
+
+  // Render 5 Buckets
   document.getElementById('livingTotal').textContent = fmt(sums.living);
   document.getElementById('sumBills').textContent = fmt(sums.bills);
   document.getElementById('sumInst').textContent = fmt(sums.installments);
   document.getElementById('sumExc').textContent = fmt(sums.exceptional);
   document.getElementById('sumTrans').textContent = fmt(sums.transfers);
 
+  // Budget Ring
   const b = state.livingBudget;
   if(b > 0){
     const pct = Math.min(100, Math.round((sums.living / b) * 100));
@@ -940,7 +1333,30 @@ function renderAll(){
     document.getElementById('safeDaily').textContent = fmt(0);
     document.getElementById('safeLabel').textContent = 'حدد ميزانيتك لحساب المصروف اليومي';
   }
-  renderTx(); renderArchive();
+  renderTx(); renderArchive(); renderDebts();
+}
+
+function renderDebts(){
+  const list = state.debts || [];
+  let forMe = 0, onMe = 0;
+  list.forEach(d => {
+    const v = convertAmt(d.amount, d.currency, state.displayCurrency);
+    if(d.type === 'for_me') forMe += v; else onMe += v;
+  });
+  document.getElementById('debtForMe').textContent = fmt(forMe);
+  document.getElementById('debtOnMe').textContent = fmt(onMe);
+  document.getElementById('debtsList').innerHTML = list.length ? list.map(d => `
+    <div class="tx-item">
+      <div>
+        <div style="font-size:13px;font-weight:800">${d.person} <span class="badge ${d.type==='for_me'?'':'badge-rose'}">${d.type==='for_me'?'ليك':'عليك'}</span></div>
+        <div class="tx-meta">${d.note || 'سلفة'} • ${d.date}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <span class="num secret" style="font-weight:900;font-size:13px">${fmt(d.amount, d.currency)}</span>
+        <button class="btn btn-primary btn-sm" style="padding:5px 8px;font-size:10px" onclick="settleDebt('${d.id}')">تم السداد</button>
+      </div>
+    </div>
+  `).join('') : '<div style="text-align:center;padding:12px;color:var(--text-muted);font-size:11px">لا توجد سلف أو ديون مسجلة</div>';
 }
 
 function renderTx(){
@@ -961,7 +1377,6 @@ function renderTx(){
     </div>
   `).join('') : '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px">لا توجد عمليات مسجلة بعد</div>';
 }
-
 function deleteTx(id){ state.tx = state.tx.filter(t=>t.id!==id); saveState(); renderAll(); toast('تم حذف العملية'); }
 
 function renderArchive(){
@@ -989,7 +1404,7 @@ function importCsvFile(e){
       const cols = ln.split(',');
       if(cols.length >= 3){
         const amt = Math.abs(parseFloat(cols[2]));
-        if(amt > 0) parsed.push({ id:'csv_'+idx+'_'+amt, date: cols[0].trim().slice(0,10), merchant: cols[1].trim(), amount: amt, currency: state.displayCurrency, bucket: classifyBucket(cols[1]), checked:true });
+        if(amt > 0) parsed.push({ id:'csv_'+idx+'_'+amt, date: cols[0].trim().slice(0,10), merchant: cols[1].trim(), amount: amt, currency: state.displayCurrency, bucket: classifyBucket(cols[1]), wallet:'bank_sar', checked:true });
       }
     });
     showSmsReview(parsed);
@@ -1015,20 +1430,27 @@ function jumpToBucket(b){ document.getElementById('filterBucket').value=b; rende
 function setDisplayCurrency(c){ state.displayCurrency=c; saveState(); renderAll(); }
 function toggleTheme(){ state.theme = state.theme==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', state.theme); saveState(); }
 function togglePrivacy(){ state.privacy = !state.privacy; document.body.classList.toggle('privacy-blur', state.privacy); saveState(); }
-function resetAllData(){ if(confirm('هل تريد تصفير جميع العمليات والميزانية؟')){ state.tx=[]; state.livingBudget=0; saveState(); renderAll(); toast('تم التصفير بالكامل'); } }
+function resetAllData(){
+  if(confirm('هل تريد تصفير جميع العمليات والأرصدة؟')){
+    state.tx=[]; state.incomes=[]; state.debts=[]; state.livingBudget=0;
+    Object.values(state.wallets).forEach(w=>w.bal=0);
+    saveState(); renderAll(); toast('تم التصفير بالكامل');
+  }
+}
 
 (function init(){
   document.documentElement.setAttribute('data-theme', state.theme);
   if(state.privacy) document.body.classList.add('privacy-blur');
+  if(state.pinCode) document.getElementById('pinLock').classList.add('show');
   document.getElementById('displayCurrency').value = state.displayCurrency;
   document.getElementById('verBadge').textContent = 'v' + APP_VERSION_NAME;
-  document.getElementById('updateUrlInput').value = state.updateCheckUrl || '';
   const sel = document.getElementById('activeMonth');
   getLast12Months().forEach(m => { const o = document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); });
   if(window.AndroidBridge && window.AndroidBridge.isNativeApp && window.AndroidBridge.isNativeApp()){
     document.getElementById('envBadge').textContent = 'v' + APP_VERSION_NAME + ' • متصل برسائل البنك';
     document.getElementById('nativeStatusTag').textContent = 'متصل بصندوق SMS ✓';
   }
+  renderPinState();
   fetchLiveRates(false);
   checkForUpdates(false);
   renderAll();
